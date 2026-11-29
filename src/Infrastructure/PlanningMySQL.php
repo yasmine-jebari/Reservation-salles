@@ -227,4 +227,43 @@ class PlanningMySQL implements PlanningStore {
         $requete = Database::connect()->prepare('UPDATE maintenance_blocks SET ends_at = :fin WHERE id = :id');
         $requete->execute([':fin' => $fin->format(self::FORMAT), ':id' => $id]);
     }
+        public function listerToutesReservations(array $filtres): array
+    {
+        $sql = "SELECT r.id, u.name AS user_name, u.email, rm.name AS room_name,
+                       r.starts_at, r.ends_at, r.status
+                FROM reservations r
+                JOIN users u  ON u.id  = r.user_id
+                JOIN rooms rm ON rm.id = r.room_id
+                WHERE 1 = 1";
+        $params = [];
+
+        if (!empty($filtres['du'])) {
+            $sql .= ' AND r.ends_at > :du';
+            $params[':du'] = $filtres['du']->format(self::FORMAT);
+        }
+        if (!empty($filtres['au'])) {
+            $sql .= ' AND r.starts_at < :au';
+            $params[':au'] = $filtres['au']->format(self::FORMAT);
+        }
+        if (!empty($filtres['salle_id'])) {
+            $sql .= ' AND r.room_id = :salle';
+            $params[':salle'] = (int) $filtres['salle_id'];
+        }
+        if (!empty($filtres['statut'])) {
+            $sql .= ' AND r.status = :statut';
+            $params[':statut'] = $filtres['statut'];
+        }
+        if (!empty($filtres['q'])) {
+            $sql .= ' AND (u.name LIKE :q1 OR u.email LIKE :q2)';
+            $params[':q1'] = '%' . $filtres['q'] . '%';
+            $params[':q2'] = '%' . $filtres['q'] . '%';
+        }
+
+        $sql .= ' ORDER BY r.starts_at DESC LIMIT 200';
+
+        $requete = Database::connect()->prepare($sql);
+        $requete->execute($params);
+
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

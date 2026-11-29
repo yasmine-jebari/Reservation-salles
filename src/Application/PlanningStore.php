@@ -29,4 +29,5 @@ interface PlanningStore
     public function trouverMaintenance(int $id): ?array;
     public function supprimerMaintenance(int $id): void;
     public function terminerMaintenance(int $id, DateTimeImmutable $fin): void;
+        public function listerToutesReservations(array $filtres): array;
 }
