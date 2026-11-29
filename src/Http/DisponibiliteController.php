@@ -7,6 +7,7 @@ class DisponibiliteController {
         $resultat = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
             $saisie = [
                 'salle' => (int) ($_POST['salle'] ?? 0),
                 'date'  => trim($_POST['date'] ?? ''),

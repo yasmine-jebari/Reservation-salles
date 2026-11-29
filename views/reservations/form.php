@@ -1,7 +1,7 @@
 <h1>Vérifier la disponibilité d'une salle</h1>
 
 <form method="post" action="index.php?url=disponibilite">
-    
+    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
 <p>
     <label for="salle">Choisir une salle</label>
 
