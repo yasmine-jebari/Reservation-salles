@@ -1,14 +1,11 @@
 <?php
 
+require_once __DIR__ . '/../Application/Inscrire.php';
+require_once __DIR__ . '/../Application/Connecter.php';
+require_once __DIR__ . '/../Application/ModifierProfil.php';
+
 class AuthController
 {
-    private UserStore $users;
-
-    public function __construct()
-    {
-        $this->users = userStore();
-    }
-
     public function inscription(): void
     {
         $errors = [];
@@ -16,32 +13,23 @@ class AuthController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             csrfCheck();
-            $name = trim($_POST['name'] ?? '');
-            $email = strtolower(trim($_POST['email'] ?? ''));
-            $password = $_POST['password'] ?? '';
-            $confirm = $_POST['password_confirm'] ?? '';
-            $old = ['name' => $name, 'email' => $email];
+            $old = [
+                'name'  => trim($_POST['name'] ?? ''),
+                'email' => strtolower(trim($_POST['email'] ?? '')),
+            ];
 
-            if ($name === '' || mb_strlen($name) > 100) {
-                $errors[] = 'Nom obligatoire (100 caractères maximum).';
-            }
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
-                $errors[] = 'Adresse e-mail invalide.';
-            } elseif ($this->users->emailExists($email)) {
-                $errors[] = 'Cette adresse e-mail est déjà utilisée.';
-            }
-            if (strlen($password) < 8) {
-                $errors[] = 'Le mot de passe doit contenir au moins 8 caractères.';
-            }
-            if ($password !== $confirm) {
-                $errors[] = 'Les mots de passe ne correspondent pas.';
-            }
+            $reponse = (new Inscrire(comptesStore()))->executer(
+                $old['name'],
+                $old['email'],
+                $_POST['password'] ?? '',
+                $_POST['password_confirm'] ?? ''
+            );
 
-            if (!$errors) {
-                $id = $this->users->create($name, $email, password_hash($password, PASSWORD_DEFAULT));
-                $this->openSession($this->users->findById($id));
+            if ($reponse['reussi']) {
+                $this->ouvrirSession($reponse['utilisateur']);
                 redirect('disponibilite');
             }
+            $errors[] = $reponse['message'];
         }
 
         view('auth/register', compact('errors', 'old'));
@@ -55,14 +43,14 @@ class AuthController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             csrfCheck();
             $email = strtolower(trim($_POST['email'] ?? ''));
-            $password = $_POST['password'] ?? '';
-            $user = $this->users->findByEmail($email);
 
-            if ($user && password_verify($password, $user['password'])) {
-                $this->openSession($user);
+            $reponse = (new Connecter(comptesStore()))->executer($email, $_POST['password'] ?? '');
+
+            if ($reponse['reussi']) {
+                $this->ouvrirSession($reponse['utilisateur']);
                 redirect('disponibilite');
             }
-            $errors[] = 'E-mail ou mot de passe incorrect.';
+            $errors[] = $reponse['message'];
         }
 
         view('auth/login', compact('errors', 'email'));
@@ -80,55 +68,45 @@ class AuthController
 
     public function profil(): void
     {
-        $current = requireLogin();
-        $user = $this->users->findById($current['id']);
+        $courant = requireLogin();
+        $user = comptesStore()->findById($courant['id']);
         $errors = [];
         $success = false;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             csrfCheck();
-            $name = trim($_POST['name'] ?? '');
+            $nom = trim($_POST['name'] ?? '');
             $email = strtolower(trim($_POST['email'] ?? ''));
-            $currentPw = $_POST['current_password'] ?? '';
-            $newPw = $_POST['new_password'] ?? '';
 
-            if ($name === '' || mb_strlen($name) > 100) {
-                $errors[] = 'Nom obligatoire (100 caractères maximum).';
-            }
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
-                $errors[] = 'Adresse e-mail invalide.';
-            } elseif ($this->users->emailExists($email, $user['id'])) {
-                $errors[] = 'Cette adresse e-mail est déjà utilisée.';
-            }
-            if ($newPw !== '') {
-                if (!password_verify($currentPw, $user['password'])) {
-                    $errors[] = 'Mot de passe actuel incorrect.';
-                } elseif (strlen($newPw) < 8) {
-                    $errors[] = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
-                }
-            }
+            $reponse = (new ModifierProfil(comptesStore()))->executer(
+                (int) $courant['id'],
+                $nom,
+                $email,
+                $_POST['current_password'] ?? '',
+                $_POST['new_password'] ?? ''
+            );
 
-            if (!$errors) {
-                $this->users->updateProfile($user['id'], $name, $email);
-                if ($newPw !== '') {
-                    $this->users->updatePassword($user['id'], password_hash($newPw, PASSWORD_DEFAULT));
-                }
-                $_SESSION['user']['name'] = $name;
-                $user = $this->users->findById($user['id']);
+            if ($reponse['reussi']) {
+                $_SESSION['user']['name'] = $reponse['utilisateur']['name'];
+                $user = $reponse['utilisateur'];
                 $success = true;
+            } else {
+                $errors[] = $reponse['message'];
+                $user['name'] = $nom;
+                $user['email'] = $email;
             }
         }
 
         view('auth/profile', compact('user', 'errors', 'success'));
     }
 
-    private function openSession(array $user): void
+    private function ouvrirSession(array $utilisateur): void
     {
         session_regenerate_id(true);
         $_SESSION['user'] = [
-            'id'   => (int) $user['id'],
-            'name' => $user['name'],
-            'role' => $user['role'],
+            'id'   => (int) $utilisateur['id'],
+            'name' => $utilisateur['name'],
+            'role' => $utilisateur['role'],
         ];
     }
 }

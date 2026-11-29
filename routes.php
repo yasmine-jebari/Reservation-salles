@@ -1,22 +1,35 @@
 <?php
 return [
-    'disponibilite' => ['DisponibiliteController', 'index'],
-    'reservations' => ['ReservationController', 'store'],
-        'mes-reservations' => ['ReservationController', 'index'],
-            'annuler-reservation' => ['ReservationController', 'annuler'],
-              'salles' => ['SalleController', 'catalogue'],
-              'admin/maintenance' => ['MaintenanceController', 'index'],
-              'admin/calendrier' => ['CalendrierController', 'index'],
-              'admin/statistiques' => ['StatistiquesController', 'index'],
-                'inscription' => ['AuthController', 'inscription'],
-    'connexion'   => ['AuthController', 'connexion'],
-    'deconnexion' => ['AuthController', 'deconnexion'],
-    'profil'      => ['AuthController', 'profil'],
-          'admin-utilisateurs' => ['AdminController', 'utilisateurs'],
-        'admin-salles'         => ['AdminController', 'salles'],
-    'admin-salle-nouvelle' => ['AdminController', 'salleNouvelle'],
-    'admin-salle-modifier' => ['AdminController', 'salleModifier'],
-        'admin/maintenances' => ['MaintenanceController', 'liste'],
-            'admin/reservations' => ['AdminReservationController', 'liste'],
-                'accueil' => ['AccueilController', 'index'],
-          ];
+    // Réservations et disponibilité (Personne B)
+    'disponibilite'       => ['DisponibiliteController', 'index'],
+    'reservations'        => ['ReservationController', 'store'],
+    'mes-reservations'    => ['ReservationController', 'index'],
+    'annuler-reservation' => ['ReservationController', 'annuler'],
+
+    // Administration : planning (Personne B)
+    'admin/maintenance'   => ['MaintenanceController', 'index'],
+    'admin/maintenances'  => ['MaintenanceController', 'liste'],
+    'admin/calendrier'    => ['CalendrierController', 'index'],
+    'admin/statistiques'  => ['StatistiquesController', 'index'],
+    'admin/reservations'  => ['AdminReservationController', 'liste'],
+
+    // Page d'accueil après connexion
+    'accueil'             => ['AccueilController', 'index'],
+
+    // Catalogue des salles (Personne A)
+    'salles'               => ['SalleController', 'catalogue'],
+
+    // Comptes (Personne A)
+    'inscription'          => ['AuthController', 'inscription'],
+    'connexion'            => ['AuthController', 'connexion'],
+    'deconnexion'          => ['AuthController', 'deconnexion'],
+    'profil'               => ['AuthController', 'profil'],
+
+    // Administration : utilisateurs et salles (Personne A)
+    'admin-utilisateurs'   => ['AdminController', 'utilisateurs'],
+    'admin-salles'         => ['SalleController', 'gerer'],
+    'admin-salle-nouvelle' => ['SalleController', 'nouvelle'],
+    'admin-salle-modifier' => ['SalleController', 'modifier'],
+    'admin-salle-desactiver' => ['SalleController', 'desactiver'],
+    'admin-salle-reactiver'  => ['SalleController', 'reactiver'],
+];

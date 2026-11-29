@@ -135,4 +135,41 @@ class CatalogueMySQL implements CatalogueStore
             ':id'       => $salleId,
         ]);
     }
+        public function desactiverSalle(int $salleId): void
+    {
+        $requete = Database::connect()->prepare(
+            "UPDATE rooms SET is_active = 0 WHERE id = :id"
+        );
+        $requete->execute([':id' => $salleId]);
+    }
+
+    public function reactiverSalle(int $salleId): void
+    {
+        $requete = Database::connect()->prepare(
+            "UPDATE rooms SET is_active = 1 WHERE id = :id"
+        );
+        $requete->execute([':id' => $salleId]);
+    }
+        public function classementSalles(DateTimeImmutable $debut, DateTimeImmutable $fin): array
+    {
+        $requete = Database::connect()->prepare(
+            "SELECT rooms.id, rooms.name, COUNT(reservations.id) AS total
+             FROM rooms
+             LEFT JOIN reservations
+                    ON reservations.room_id = rooms.id
+                   AND reservations.status = 'confirmed'
+                   AND reservations.starts_at >= :debut
+                   AND reservations.starts_at <  :fin
+             WHERE rooms.is_active = 1
+             GROUP BY rooms.id, rooms.name
+             ORDER BY total DESC, rooms.name"
+        );
+
+        $requete->execute([
+            ':debut' => $debut->format('Y-m-d H:i:s'),
+            ':fin'   => $fin->format('Y-m-d H:i:s'),
+        ]);
+
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
     }

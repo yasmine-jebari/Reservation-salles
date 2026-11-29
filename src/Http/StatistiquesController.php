@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../Application/CalculerTauxOccupation.php';
+require_once __DIR__ . '/../Application/ClassementSalles.php';
 
 class StatistiquesController
 {
@@ -15,6 +16,7 @@ class StatistiquesController
 
         $action = new CalculerTauxOccupation(planningStore());
         $taux = $action->executer($u['role'], $du, $au);
+        $classement = (new ClassementSalles(catalogueStore()))->executer($u['role'], $du, $au);
 
         require __DIR__ . '/../../views/admin/statistiques.php';
     }
