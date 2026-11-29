@@ -25,4 +25,8 @@ interface PlanningStore
         public function creerMaintenance(int $adminId, int $salleId, DateTimeImmutable $debut, DateTimeImmutable $fin, string $motif): int;
             public function occupationsDansPeriode(DateTimeImmutable $debut, DateTimeImmutable $fin): array;
                 public function occupationParSalle(DateTimeImmutable $debut, DateTimeImmutable $fin): array;
+                    public function listerMaintenances(): array;
+    public function trouverMaintenance(int $id): ?array;
+    public function supprimerMaintenance(int $id): void;
+    public function terminerMaintenance(int $id, DateTimeImmutable $fin): void;
 }

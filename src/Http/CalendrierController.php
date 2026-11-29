@@ -6,7 +6,7 @@ class CalendrierController
 
     public function index(): void
     {
-        $u = $this->utilisateur();
+       $u=$this->admin();
         $action = new LireCalendrier(planningStore());
         $calendrier = $action->executer(
             $u['role'],
@@ -17,11 +17,16 @@ class CalendrierController
  require __DIR__ . '/../../views/admin/calendrier.php';
        
     }
-        private function utilisateur(): array
+           private function admin(): array
     {
         $u = currentUser();
         if (!$u) {
             header('Location: index.php?url=connexion');
+            exit;
+        }
+        if ($u['role'] !== 'admin') {
+            http_response_code(403);
+            echo '<p style="color: red;">Accès refusé : cette page est réservée à l\'administrateur.</p>';
             exit;
         }
         return $u;

@@ -8,7 +8,7 @@ class StatistiquesController
 
     public function index(): void
     {
-        $u = $this->utilisateur();
+      $u = $this->admin();
         // Période par défaut : aujourd'hui de 08:00 à 18:00
         $du = $_GET['du'] ?? date('Y-m-d') . 'T08:00';
         $au = $_GET['au'] ?? date('Y-m-d') . 'T18:00';
@@ -18,11 +18,16 @@ class StatistiquesController
 
         require __DIR__ . '/../../views/admin/statistiques.php';
     }
-        private function utilisateur(): array
+            private function admin(): array
     {
         $u = currentUser();
         if (!$u) {
             header('Location: index.php?url=connexion');
+            exit;
+        }
+        if ($u['role'] !== 'admin') {
+            http_response_code(403);
+            echo '<p style="color: red;">Accès refusé : cette page est réservée à l\'administrateur.</p>';
             exit;
         }
         return $u;
