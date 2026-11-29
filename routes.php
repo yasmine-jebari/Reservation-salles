@@ -12,7 +12,8 @@ return [
     'admin/calendrier'    => ['CalendrierController', 'index'],
     'admin/statistiques'  => ['StatistiquesController', 'index'],
     'admin/reservations'  => ['AdminReservationController', 'liste'],
-
+    'admin-equipement-ajouter' => ['SalleController', 'ajouterEquipement'],
+    
     // Page d'accueil après connexion
     'accueil'             => ['AccueilController', 'index'],
 

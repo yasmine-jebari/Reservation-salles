@@ -7,4 +7,5 @@
     <label>Mot de passe <input type="password" name="password" required></label>
     <button type="submit">Se connecter</button>
 </form>
+<p><a href="index.php?url=inscription">Pas encore de compte ? S'inscrire</a></p>
 <?php require __DIR__ . '/../layout/footer.php'; ?>

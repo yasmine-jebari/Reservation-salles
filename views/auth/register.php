@@ -9,4 +9,5 @@
     <label>Confirmation <input type="password" name="password_confirm" minlength="8" required></label>
     <button type="submit">Créer mon compte</button>
 </form>
+<p><a href="index.php?url=connexion">Déjà un compte ? Se connecter</a></p>
 <?php require __DIR__ . '/../layout/footer.php'; ?>

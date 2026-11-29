@@ -27,7 +27,7 @@ class AuthController
 
             if ($reponse['reussi']) {
                 $this->ouvrirSession($reponse['utilisateur']);
-                redirect('disponibilite');
+               redirect('accueil');
             }
             $errors[] = $reponse['message'];
         }
@@ -48,7 +48,7 @@ class AuthController
 
             if ($reponse['reussi']) {
                 $this->ouvrirSession($reponse['utilisateur']);
-                redirect('disponibilite');
+                redirect('accueil');
             }
             $errors[] = $reponse['message'];
         }
