@@ -192,4 +192,39 @@ class PlanningMySQL implements PlanningStore {
 
         return ['salles' => $salles, 'reservations' => $reservations, 'maintenances' => $maintenances];
     }
+        public function listerMaintenances(): array
+    {
+        $pdo = Database::connect();
+        return $pdo->query(
+            'SELECT m.id, rm.name AS room_name, m.starts_at, m.ends_at, m.reason, u.name AS admin_name
+             FROM maintenance_blocks m
+             JOIN rooms rm ON rm.id = m.room_id
+             JOIN users u ON u.id = m.created_by
+             ORDER BY m.starts_at DESC
+             LIMIT 100'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function trouverMaintenance(int $id): ?array
+    {
+        $requete = Database::connect()->prepare(
+            'SELECT id, room_id, starts_at, ends_at FROM maintenance_blocks WHERE id = :id'
+        );
+        $requete->execute([':id' => $id]);
+        $ligne = $requete->fetch(PDO::FETCH_ASSOC);
+
+        return $ligne === false ? null : $ligne;
+    }
+
+    public function supprimerMaintenance(int $id): void
+    {
+        $requete = Database::connect()->prepare('DELETE FROM maintenance_blocks WHERE id = :id');
+        $requete->execute([':id' => $id]);
+    }
+
+    public function terminerMaintenance(int $id, DateTimeImmutable $fin): void
+    {
+        $requete = Database::connect()->prepare('UPDATE maintenance_blocks SET ends_at = :fin WHERE id = :id');
+        $requete->execute([':fin' => $fin->format(self::FORMAT), ':id' => $id]);
+    }
 }

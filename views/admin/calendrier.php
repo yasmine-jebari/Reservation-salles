@@ -10,13 +10,14 @@
     <?php if (!$calendrier['reussi']): ?>
         <p style="color: red;"><?= htmlspecialchars($calendrier['message']) ?></p>
     <?php else: ?>
+        <?php $base = 'index.php?url=admin/calendrier'; ?>
         <p>
-            <a href="?vue=jour&date=<?= htmlspecialchars($calendrier['date']) ?>">Jour</a> |
-            <a href="?vue=semaine&date=<?= htmlspecialchars($calendrier['date']) ?>">Semaine</a>
+            <a href="<?= $base ?>&vue=jour&date=<?= htmlspecialchars($calendrier['date']) ?>">Jour</a> |
+            <a href="<?= $base ?>&vue=semaine&date=<?= htmlspecialchars($calendrier['date']) ?>">Semaine</a>
         </p>
         <p>
-            <a href="?vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['precedent']) ?>">&laquo; Précédent</a> |
-            <a href="?vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['suivant']) ?>">Suivant &raquo;</a>
+            <a href="<?= $base ?>&vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['precedent']) ?>">&laquo; Précédent</a> |
+            <a href="<?= $base ?>&vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['suivant']) ?>">Suivant &raquo;</a>
         </p>
 
         <?php foreach ($calendrier['jours'] as $jour): ?>

@@ -1,6 +1,7 @@
 <h2>Taux d'occupation</h2>
 
 <form method="get" action="">
+     <input type="hidden" name="url" value="admin/statistiques">
     <label>Du : <input type="datetime-local" name="du" value="<?= htmlspecialchars($du) ?>" required></label>
     <label>Au : <input type="datetime-local" name="au" value="<?= htmlspecialchars($au) ?>" required></label>
     <button type="submit">Calculer</button>

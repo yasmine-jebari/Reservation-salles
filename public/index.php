@@ -1,6 +1,5 @@
 <?php
-date_default_timezone_set('Africa/Casablanca');
-
+date_default_timezone_set('UTC');
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../bootstrap.php';
 

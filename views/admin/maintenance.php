@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>Bloquer une salle pour maintenance</h1>
+    <p><a href="index.php?url=admin/maintenances">Gérer les maintenances</a></p>
 
     <?php if ($resultat !== null): ?>
         <p style="color: <?= $resultat['reussi'] ? 'green' : 'red' ?>;">

@@ -65,4 +65,14 @@ class ReglesReservation {
             throw new InvalidArgumentException('Le motif ne doit pas dépasser 255 caractères.');
         }
     }
+        public static function etatMaintenance(Creneau $creneau, DateTimeImmutable $maintenant): string
+    {
+        if ($creneau->fin() <= $maintenant) {
+            return 'passee';
+        }
+        if ($creneau->debut() >= $maintenant) {
+            return 'a_venir';
+        }
+        return 'en_cours';
+    }
     }
