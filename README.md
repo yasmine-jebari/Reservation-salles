@@ -1,7 +1,9 @@
 # Réservation de salles
 
 Projet EMSI - Programmation PHP et Framework (3e année IIR, 2026/2027).
-Plateforme de réservation de salles de réunion développée en PHP natif (prototype), puis migrée vers Laravel.
+Encadrante : Mme Saadia Nemmaoui.
+
+Plateforme de réservation de salles de réunion développée en PHP natif (prototype), qui sera ensuite migrée vers Laravel.
 
 ## Fonctionnalités
 
@@ -10,15 +12,16 @@ Plateforme de réservation de salles de réunion développée en PHP natif (prot
 - Réservation d'un créneau avec vérification des conflits, historique et annulation
 - Administration : utilisateurs, salles et équipements, désactivation d'une salle, maintenance, calendrier, toutes les réservations
 - Statistiques : salles les plus demandées et taux d'occupation
+- Détection des annulations abusives par automate fini (comptes signalés)
 
 ## Répartition
 
-- **Personne A** : comptes et sessions, rôles, catalogue et gestion des salles, équipements, classement des salles
-- **Personne B** : réservations, maintenance, calendrier, taux d'occupation
+- **Personne A (Oumaima El Houti Tlemcani)** : comptes et sessions, rôles, catalogue et gestion des salles, équipements, classement des salles
+- **Personne B (Yasmine Jebari)** : réservations, maintenance, calendrier, taux d'occupation, détection des annulations abusives
 
 ## Prérequis
 
-- XAMPP (Apache + MySQL) avec PHP 8 ou plus récent
+- XAMPP (Apache + MySQL) avec PHP 8.2
 - Git
 
 ## Installation (version PHP natif)
@@ -33,9 +36,10 @@ Plateforme de réservation de salles de réunion développée en PHP natif (prot
    ```sql
    CREATE DATABASE reservation_salles CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
    ```
-4. Sélectionner la base `reservation_salles`, puis importer **dans cet ordre** (onglet *Importer*) les scripts du dossier `database/` :
+4. Sélectionner la base `reservation_salles`, puis importer **dans cet ordre** (onglet *Importer*) les scripts du dossier `database/`, **une seule fois chacun** :
    1. `01_comptes_salles.sql` (tables `users`, `rooms`, `equipments`, `equipment_room`, avec 3 salles et 3 équipements d'exemple)
    2. `02_planning.sql` (tables `reservations`, `maintenance_blocks`)
+   3. `03_abus.sql` (table `abuse_states` et colonne `honored_applied`, détection des annulations abusives)
 5. Vérifier les paramètres de connexion dans `config/config.php`. Valeurs par défaut de XAMPP :
    ```php
    define('DB_HOST', 'localhost');
@@ -66,6 +70,7 @@ src/Application/     cas d'utilisation et interfaces d'accès aux données
 src/Infrastructure/  accès MySQL (PDO)
 src/Http/            contrôleurs
 views/               pages
+tests/               scripts de test
 routes.php           table des routes (url => contrôleur, méthode)
 bootstrap.php        chargement des dépendances et fonctions communes
 ```
@@ -81,5 +86,5 @@ bootstrap.php        chargement des dépendances et fonctions communes
 
 ## Équipe
 
-- Personne A : [Oumaima El Houti Tlemcani]
-- Personne B : [Yasmine Jebari]
+- Oumaima El Houti Tlemcani (Personne A)
+- Yasmine Jebari (Personne B)
