@@ -266,4 +266,65 @@ class PlanningMySQL implements PlanningStore {
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
+        public function etatAbusVerrouille(int $utilisateurId): int
+    {
+        $pdo = Database::connect();
+        $pdo->prepare('INSERT IGNORE INTO abuse_states (user_id) VALUES (:u)')
+            ->execute([':u' => $utilisateurId]);
+
+        $requete = $pdo->prepare('SELECT state FROM abuse_states WHERE user_id = :u FOR UPDATE');
+        $requete->execute([':u' => $utilisateurId]);
+
+        return (int) $requete->fetchColumn();
+    }
+
+    public function enregistrerEtatAbus(int $utilisateurId, int $etat): void
+    {
+        $requete = Database::connect()->prepare(
+            'UPDATE abuse_states SET state = :etat WHERE user_id = :u'
+        );
+        $requete->execute([':etat' => $etat, ':u' => $utilisateurId]);
+    }
+
+    public function reservationsHonoreesNonTraitees(int $utilisateurId, DateTimeImmutable $maintenant): array
+    {
+        $requete = Database::connect()->prepare(
+            "SELECT id FROM reservations
+             WHERE user_id = :u AND status = 'confirmed'
+               AND honored_applied = 0 AND ends_at <= :maintenant
+             ORDER BY ends_at"
+        );
+        $requete->execute([
+            ':u'          => $utilisateurId,
+            ':maintenant' => $maintenant->format(self::FORMAT),
+        ]);
+
+        return $requete->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    public function marquerHonoree(int $reservationId): void
+    {
+        $requete = Database::connect()->prepare(
+            'UPDATE reservations SET honored_applied = 1 WHERE id = :id'
+        );
+        $requete->execute([':id' => $reservationId]);
+    }
+        public function listerComptesSuspects(): array
+    {
+        return Database::connect()->query(
+            'SELECT u.id, u.name, u.email, a.updated_at
+             FROM abuse_states a
+             JOIN users u ON u.id = a.user_id
+             WHERE a.state = 3
+             ORDER BY a.updated_at DESC'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function reinitialiserEtatAbus(int $utilisateurId): void
+    {
+        $requete = Database::connect()->prepare(
+            'UPDATE abuse_states SET state = 0 WHERE user_id = :u'
+        );
+        $requete->execute([':u' => $utilisateurId]);
+    }
 }

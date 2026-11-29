@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/VerifierDisponibilite.php';
+require_once __DIR__ . '/SuiviAbus.php';
 
 class CreerReservation
 {
@@ -30,6 +31,16 @@ class CreerReservation
             // 2. On verrouille la salle : les autres demandes pour cette salle attendent
             $this->store->verrouillerSalle($salleId);
 
+            // 2 bis. Automate : un compte suspect (état q3) ne peut plus réserver
+            $suivi = new SuiviAbus($this->store);
+            if ($suivi->estSuspect($utilisateurId, $maintenant)) {
+                $this->store->annulerTransaction();
+                return [
+                    'reussi'  => false,
+                    'message' => "Votre compte est signalé pour annulations répétées. Contactez l'administrateur.",
+                ];
+            }
+
             // 3. On revérifie TOUT (le formulaire a pu mentir, ou quelqu'un a réservé entre-temps)
             $verification = (new VerifierDisponibilite($this->store))
                 ->executer($salleId, $date, $heureDebut, $heureFin, $maintenant);
@@ -43,6 +54,9 @@ class CreerReservation
             $debut = DateTimeImmutable::createFromFormat('Y-m-d H:i', $date . ' ' . $heureDebut);
             $fin   = DateTimeImmutable::createFromFormat('Y-m-d H:i', $date . ' ' . $heureFin);
             $id    = $this->store->creerReservation($utilisateurId, $salleId, $debut, $fin);
+
+            // 4 bis. Automate : symbole r (réservation créée, l'état ne change pas)
+            $suivi->enregistrer($utilisateurId, 'r', $maintenant);
 
             // 5. On valide la transaction : la salle est libérée pour les autres
             $this->store->validerTransaction();

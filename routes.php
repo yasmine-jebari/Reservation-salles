@@ -32,4 +32,5 @@ return [
     'admin-salle-modifier' => ['SalleController', 'modifier'],
     'admin-salle-desactiver' => ['SalleController', 'desactiver'],
     'admin-salle-reactiver'  => ['SalleController', 'reactiver'],
+        'admin/abus'          => ['AbusController', 'index'],
 ];

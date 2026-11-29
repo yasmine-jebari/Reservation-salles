@@ -46,6 +46,7 @@ $css = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/css/style.css';
             <?= $lien('admin/statistiques', 'Statistiques') ?>
             <?= $lien('admin-utilisateurs', 'Utilisateurs') ?>
             <?= $lien('admin-salles', 'Gestion des salles') ?>
+             <?= $lien('admin/abus', 'Comptes signalés') ?>
         <?php endif; ?>
 
         <?= $lien('profil', 'Profil (' . $u['name'] . ')') ?>

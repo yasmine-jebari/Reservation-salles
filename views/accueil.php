@@ -16,6 +16,7 @@ $admin = [
     ['admin/statistiques', 'Statistiques',            "Taux d'occupation des salles."],
     ['admin-utilisateurs', 'Utilisateurs',            'Liste des comptes enregistrés.'],
     ['admin-salles',       'Gestion des salles',      'Ajouter ou modifier les salles.'],
+    ['admin/abus',         'Comptes signalés',        'Comptes bloqués pour annulations répétées.'],
 ];
 
 require __DIR__ . '/layout/header.php';
