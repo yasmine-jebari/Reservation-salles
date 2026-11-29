@@ -33,22 +33,30 @@
     <tbody>
     <?php foreach ($salles as $s): ?>
         <tr>
-            <td><?= e($s['name']) ?></td>
+            <td style="white-space:nowrap;"><?= e($s['name']) ?></td>
             <td><?= e($s['capacity']) ?></td>
-            <td><?= e($s['building']) ?></td>
+            <td style="white-space:nowrap;"><?= e($s['building']) ?></td>
             <td><?= e($s['floor']) ?></td>
             <td><?= $s['is_active'] ? 'Active' : 'Désactivée' ?></td>
             <td>
-                <a href="index.php?url=admin-salle-modifier&amp;id=<?= (int) $s['id'] ?>">Modifier</a>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
 
-                <form method="post" style="display:inline"
-                      action="index.php?url=<?= $s['is_active'] ? 'admin-salle-desactiver' : 'admin-salle-reactiver' ?>">
-                    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
-                    <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
-                    <button type="submit" style="padding:4px 10px; font-size:13px;">
-                        <?= $s['is_active'] ? 'Désactiver' : 'Réactiver' ?>
-                    </button>
-                </form>
+                    <form method="get" action="index.php" style="margin:0;">
+                        <input type="hidden" name="url" value="admin-salle-modifier">
+                        <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
+                        <button type="submit" style="padding:5px 16px; font-size:13px;">Modifier</button>
+                    </form>
+
+                    <form method="post" style="margin:0;"
+                          action="index.php?url=<?= $s['is_active'] ? 'admin-salle-desactiver' : 'admin-salle-reactiver' ?>">
+                        <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+                        <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
+                        <button type="submit" style="padding:5px 16px; font-size:13px;">
+                            <?= $s['is_active'] ? 'Désactiver' : 'Réactiver' ?>
+                        </button>
+                    </form>
+
+                </div>
             </td>
         </tr>
     <?php endforeach; ?>
