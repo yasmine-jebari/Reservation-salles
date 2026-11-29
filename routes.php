@@ -18,4 +18,5 @@ return [
     'admin-salle-modifier' => ['AdminController', 'salleModifier'],
         'admin/maintenances' => ['MaintenanceController', 'liste'],
             'admin/reservations' => ['AdminReservationController', 'liste'],
+                'accueil' => ['AccueilController', 'index'],
           ];

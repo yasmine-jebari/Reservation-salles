@@ -1,145 +1,60 @@
-<?php $u = currentUser(); ?>
+<?php
+$u = currentUser();
+
+// Page courante, pour surligner le lien actif dans le menu
+$page = $_GET['url'] ?? '';
+$lien = function (string $url, string $texte) use ($page): string {
+    $actif = ($page === $url) ? ' aria-current="page"' : '';
+    return '<a href="index.php?url=' . e($url) . '"' . $actif . '>' . e($texte) . '</a>';
+};
+
+// Chemin de la feuille de style (marche même avec les URL courtes)
+$css = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/css/style.css';
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?? 'Réservation des salles') ?></title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6fb;
-            color: #263238;
-        }
-
-        header {
-            background-color: #344b80;
-            color: white;
-            padding: 20px 40px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-
-        nav {
-            margin-top: 12px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        nav form {
-            display: inline;
-        }
-
-        nav button {
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: inherit;
-            font-family: inherit;
-            padding: 0;
-        }
-
-        nav button:hover {
-            text-decoration: underline;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        main form label {
-            display: block;
-            margin-bottom: 16px;
-            font-weight: bold;
-        }
-
-        main form input[type="text"],
-        main form input[type="email"],
-        main form input[type="password"],
-        main form input[type="number"] {
-            display: block;
-            width: 100%;
-            max-width: 380px;
-            margin-top: 6px;
-            padding: 10px;
-            border: 1px solid #b0bec5;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        main form button {
-            background-color: #344b80;
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        main form button:hover {
-            background-color: #2a3c66;
-        }
-
-        main form fieldset {
-            max-width: 380px;
-            margin-bottom: 16px;
-            border: 1px solid #b0bec5;
-            border-radius: 6px;
-        }
-
-        [role="alert"] {
-            color: #c62828;
-        }
-    </style>
+    <link rel="stylesheet" href="<?= e($css) ?>">
 </head>
 
-<body>
+<body<?= in_array($page, ['connexion', 'inscription'], true) ? ' class="page-auth"' : '' ?>>
 
 <header>
-    <h1>Réservation des espaces</h1>
-
-    <nav>
-        <a href="index.php?url=salles">Catalogue des salles</a>
-
+    <h1>
         <?php if ($u): ?>
-            <a href="index.php?url=mes-reservations">Mes réservations</a>
-
-            <?php if ($u['role'] === 'admin'): ?>
-                <a href="index.php?url=admin-utilisateurs">Utilisateurs</a>
-                <a href="index.php?url=admin-salles">Gestion des salles</a>
-            <?php endif; ?>
-
-            <a href="index.php?url=profil">Profil (<?= e($u['name']) ?>)</a>
-            <form method="post" action="index.php?url=deconnexion">
-                <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
-                <button type="submit">Déconnexion</button>
-            </form>
+            <a href="index.php?url=accueil">Réservation des espaces</a>
         <?php else: ?>
-            <a href="index.php?url=connexion">Connexion</a>
-            <a href="index.php?url=inscription">Inscription</a>
+            Réservation des espaces
         <?php endif; ?>
+    </h1>
+
+    <?php /* Menu visible seulement quand on est connecté, sauf sur l'accueil (les cartes servent de menu) */ ?>
+    <?php if ($u && $page !== 'accueil'): ?>
+    <nav>
+        <?= $lien('accueil', 'Accueil') ?>
+        <?= $lien('salles', 'Catalogue des salles') ?>
+        <?= $lien('disponibilite', 'Réserver une salle') ?>
+        <?= $lien('mes-reservations', 'Mes réservations') ?>
+
+        <?php if ($u['role'] === 'admin'): ?>
+            <?= $lien('admin/reservations', 'Toutes les réservations') ?>
+            <?= $lien('admin/calendrier', 'Calendrier') ?>
+            <?= $lien('admin/maintenance', 'Maintenance') ?>
+            <?= $lien('admin/statistiques', 'Statistiques') ?>
+            <?= $lien('admin-utilisateurs', 'Utilisateurs') ?>
+            <?= $lien('admin-salles', 'Gestion des salles') ?>
+        <?php endif; ?>
+
+        <?= $lien('profil', 'Profil (' . $u['name'] . ')') ?>
+        <form method="post" action="index.php?url=deconnexion">
+            <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
+    <?php endif; ?>
 </header>
 
 <main class="container">
