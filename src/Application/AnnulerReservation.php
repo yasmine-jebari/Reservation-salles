@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/PlanningStore.php';
+require_once __DIR__ . '/SuiviAbus.php';
 require_once __DIR__ . '/../Domain/Creneau.php';
 require_once __DIR__ . '/../Domain/ReglesReservation.php';
 
@@ -50,6 +51,10 @@ class AnnulerReservation
 
             // 5. On change l'état, on garde la ligne
             $this->store->marquerAnnulee($reservationId);
+
+            // 5 bis. Automate : symbole a (annulation), l'état avance d'un cran
+            (new SuiviAbus($this->store))->enregistrer($utilisateurId, 'a', $maintenant);
+
             $this->store->validerTransaction();
 
             return ['reussi' => true, 'message' => 'Réservation annulée.'];

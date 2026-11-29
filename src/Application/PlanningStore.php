@@ -30,4 +30,10 @@ interface PlanningStore
     public function supprimerMaintenance(int $id): void;
     public function terminerMaintenance(int $id, DateTimeImmutable $fin): void;
         public function listerToutesReservations(array $filtres): array;
+            public function etatAbusVerrouille(int $utilisateurId): int;
+    public function enregistrerEtatAbus(int $utilisateurId, int $etat): void;
+    public function reservationsHonoreesNonTraitees(int $utilisateurId, DateTimeImmutable $maintenant): array;
+    public function marquerHonoree(int $reservationId): void;
+        public function listerComptesSuspects(): array;
+    public function reinitialiserEtatAbus(int $utilisateurId): void;
 }
