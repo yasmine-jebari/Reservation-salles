@@ -4,9 +4,16 @@ require_once __DIR__ . '/../Application/ListerMesReservations.php';
 require_once __DIR__ . '/../Application/AnnulerReservation.php';
 
 class ReservationController {
-    // Provisoire : sera remplacé par l'utilisateur connecté (login de ta camarade)
-    private const UTILISATEUR_PROVISOIRE = 8;
-
+    // apres changement de l utilisateur provisoire
+       private function utilisateurConnecte(): int
+    {
+        $u = currentUser();
+        if (!$u) {
+            header('Location: index.php?url=connexion');
+            exit;
+        }
+        return (int) $u['id'];
+    }
     public function store() {
         $saisie = ['salle' => 0, 'date' => '', 'debut' => '', 'fin' => ''];
         $resultat = null;
@@ -21,7 +28,7 @@ class ReservationController {
 
             $action = new CreerReservation(planningStore());
             $reponse = $action->executer(
-                self::UTILISATEUR_PROVISOIRE,
+               $this->utilisateurConnecte(),
                 $saisie['salle'], $saisie['date'], $saisie['debut'], $saisie['fin'],
                 new DateTimeImmutable()
             );
@@ -34,7 +41,7 @@ $salles = catalogueStore()->listerSalles();
     }
     public function index() {                                           // ← tu colles ici
         $action = new ListerMesReservations(planningStore());
-        $liste  = $action->executer(self::UTILISATEUR_PROVISOIRE, new DateTimeImmutable());
+        $liste  = $action->executer($this->utilisateurConnecte(), new DateTimeImmutable());
 
         $aVenir  = $liste['a_venir'];
         $passees = $liste['passees'];
@@ -49,7 +56,7 @@ $salles = catalogueStore()->listerSalles();
 
         $action  = new AnnulerReservation(planningStore());
         $reponse = $action->executer(
-            self::UTILISATEUR_PROVISOIRE,
+            $this->utilisateurConnecte(),
             (int) ($_POST['id'] ?? 0),
             new DateTimeImmutable()
         );
