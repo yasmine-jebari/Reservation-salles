@@ -17,12 +17,12 @@ function catalogueStore(): CatalogueStore {
     return new CatalogueMySQL();
 }
 
-// --- Utilisateurs (Personne A) ---
-require_once __DIR__ . '/src/Application/UserStore.php';
-require_once __DIR__ . '/src/Infrastructure/UserMySQL.php';
+// Comptes utilisateurs (Personne A)
+require_once __DIR__ . '/src/Application/ComptesStore.php';
+require_once __DIR__ . '/src/Infrastructure/ComptesMySQL.php';
 
-function userStore(): UserStore {
-    return new UserMySQL();
+function comptesStore(): ComptesStore {
+    return new ComptesMySQL();
 }
 
 // --- Session, rôles, CSRF, vues ---

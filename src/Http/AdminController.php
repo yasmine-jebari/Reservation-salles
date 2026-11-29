@@ -5,7 +5,7 @@ class AdminController
     public function utilisateurs(): void
     {
         requireAdmin();
-        $users = userStore()->listAll();
+        $users = comptesStore()->listAll();
         view('admin/users', compact('users'));
     }
 
