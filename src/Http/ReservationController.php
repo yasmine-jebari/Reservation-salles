@@ -19,6 +19,7 @@ class ReservationController {
         $resultat = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
             $saisie = [
                 'salle' => (int) ($_POST['salle'] ?? 0),
                 'date'  => trim($_POST['date'] ?? ''),
@@ -50,6 +51,7 @@ $salles = catalogueStore()->listerSalles();
 }
     public function annuler() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            csrfCheck();
             header('Location: mes-reservations');
             exit;
         }

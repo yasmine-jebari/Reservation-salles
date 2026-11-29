@@ -11,6 +11,7 @@ function afficherLigne(array $r): void {
         <td>
             <?php if ($r['annulable']) : ?>
                 <form method="post" action="annuler-reservation">
+                    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                     <button type="submit">Annuler</button>
                 </form>

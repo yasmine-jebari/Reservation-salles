@@ -15,6 +15,7 @@
     <?php endif; ?>
 
     <form method="post" action="">
+        <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
         <p>
             <label>Salle :
                 <select name="salle" required>

@@ -14,6 +14,7 @@ class MaintenanceController
         $resultat = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
             $saisie = [
                 'salle' => $_POST['salle'] ?? '',
                 'date'  => $_POST['date'] ?? '',
@@ -46,6 +47,7 @@ class MaintenanceController
         $resultat = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
             $action = new ModifierMaintenance(planningStore());
             $resultat = $action->executer(
                 $u['role'],

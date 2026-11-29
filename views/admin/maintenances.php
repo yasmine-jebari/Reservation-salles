@@ -38,6 +38,7 @@
                             <td>
                                 <?php if ($l['action'] !== null): ?>
                                     <form method="post" action="">
+                                        <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
                                         <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
                                         <input type="hidden" name="operation" value="<?= htmlspecialchars($l['action']) ?>">
                                         <button type="submit"><?= $l['action'] === 'supprimer' ? 'Supprimer' : 'Terminer maintenant' ?></button>
