@@ -1,44 +1,64 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Calendrier des salles</title>
-</head>
-<body>
-    <h1>Calendrier des salles</h1>
+<?php
+$title = 'Calendrier des salles';
+require __DIR__ . '/../layout/header.php';
+?>
+<h1>Calendrier des salles</h1>
 
-    <?php if (!$calendrier['reussi']): ?>
-        <p style="color: red;"><?= htmlspecialchars($calendrier['message']) ?></p>
-    <?php else: ?>
-        <?php $base = 'index.php?url=admin/calendrier'; ?>
-        <p>
-            <a href="<?= $base ?>&vue=jour&date=<?= htmlspecialchars($calendrier['date']) ?>">Jour</a> |
-            <a href="<?= $base ?>&vue=semaine&date=<?= htmlspecialchars($calendrier['date']) ?>">Semaine</a>
-        </p>
-        <p>
-            <a href="<?= $base ?>&vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['precedent']) ?>">&laquo; Précédent</a> |
-            <a href="<?= $base ?>&vue=<?= htmlspecialchars($calendrier['vue']) ?>&date=<?= htmlspecialchars($calendrier['suivant']) ?>">Suivant &raquo;</a>
-        </p>
+<?php if (!$calendrier['reussi']): ?>
+    <p role="alert"><?= e($calendrier['message']) ?></p>
+<?php else: ?>
+    <?php
+    $base = 'index.php?url=admin/calendrier';
+    $vue  = $calendrier['vue'];
+    $date = $calendrier['date'];
+    ?>
+    <div class="barre-outils">
+        <div class="segment">
+            <a href="<?= e($base . '&vue=jour&date=' . $date) ?>"
+               <?= $vue === 'jour' ? 'aria-current="true"' : '' ?>>Jour</a>
+            <a href="<?= e($base . '&vue=semaine&date=' . $date) ?>"
+               <?= $vue === 'semaine' ? 'aria-current="true"' : '' ?>>Semaine</a>
+        </div>
 
-        <?php foreach ($calendrier['jours'] as $jour): ?>
-            <h2><?= htmlspecialchars($jour['libelle']) ?></h2>
-            <?php if (empty($jour['occupations'])): ?>
-                <p>Aucune occupation.</p>
-            <?php else: ?>
-                <table border="1" cellpadding="6">
+        <div class="navigation-jours">
+            <a class="bouton bouton-secondaire"
+               href="<?= e($base . '&vue=' . $vue . '&date=' . $calendrier['precedent']) ?>">&laquo; Précédent</a>
+            <a class="bouton bouton-secondaire"
+               href="<?= e($base . '&vue=' . $vue . '&date=' . $calendrier['suivant']) ?>">Suivant &raquo;</a>
+        </div>
+    </div>
+
+    <?php foreach ($calendrier['jours'] as $jour): ?>
+        <h2><?= e($jour['libelle']) ?></h2>
+        <?php if (empty($jour['occupations'])): ?>
+            <p class="vide">Aucune occupation.</p>
+        <?php else: ?>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
                     <tr><th>Salle</th><th>De</th><th>À</th><th>Type</th><th>Détail</th></tr>
-                    <?php foreach ($jour['occupations'] as $o): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($o['salle']) ?></td>
-                            <td><?= htmlspecialchars($o['debut']) ?></td>
-                            <td><?= htmlspecialchars($o['fin']) ?></td>
-                            <td><?= $o['type'] === 'maintenance' ? 'Maintenance' : 'Réservation' ?></td>
-                            <td><?= htmlspecialchars($o['detail']) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                </table>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    <?php endif; ?>
-</body>
-</html>
+                </thead>
+                <tbody>
+                <?php foreach ($jour['occupations'] as $o): ?>
+                    <tr>
+                        <td><?= e($o['salle']) ?></td>
+                        <td><?= e($o['debut']) ?></td>
+                        <td><?= e($o['fin']) ?></td>
+                        <td>
+                            <?php if ($o['type'] === 'maintenance'): ?>
+                                <span class="badge type-maintenance">Maintenance</span>
+                            <?php else: ?>
+                                <span class="badge type-reservation">Réservation</span>
+                            <?php endif; ?>
+                        </td>
+                        <td><?= e($o['detail']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+<?php endif; ?>
+
+<?php require __DIR__ . '/../layout/footer.php'; ?>

@@ -1,38 +1,49 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Bloquer une salle (maintenance)</title>
-</head>
-<body>
-    <h1>Bloquer une salle pour maintenance</h1>
-    <p><a href="index.php?url=admin/maintenances">Gérer les maintenances</a></p>
+<?php
+$title = 'Bloquer une salle (maintenance)';
+require __DIR__ . '/../layout/header.php';
+?>
+<h1>Bloquer une salle pour maintenance</h1>
+<p><a class="bouton bouton-secondaire" href="index.php?url=admin/maintenances">Gérer les maintenances</a></p>
 
-    <?php if ($resultat !== null): ?>
-        <p style="color: <?= $resultat['reussi'] ? 'green' : 'red' ?>;">
-            <?= htmlspecialchars($resultat['message']) ?>
-        </p>
+<?php if ($resultat !== null): ?>
+    <?php if ($resultat['reussi']): ?>
+        <p class="succes"><?= e($resultat['message']) ?></p>
+    <?php else: ?>
+        <p role="alert"><?= e($resultat['message']) ?></p>
     <?php endif; ?>
+<?php endif; ?>
 
-    <form method="post" action="">
-        <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
-        <p>
-            <label>Salle :
-                <select name="salle" required>
-                    <?php foreach ($salles as $salle): ?>
-                        <option value="<?= (int) $salle['id'] ?>"
-                            <?= ((string) $salle['id'] === (string) $saisie['salle']) ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($salle['name']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </label>
-        </p>
-        <p><label>Date : <input type="date" name="date" value="<?= htmlspecialchars($saisie['date']) ?>" required></label></p>
-        <p><label>Début : <input type="time" name="debut" value="<?= htmlspecialchars($saisie['debut']) ?>" required></label></p>
-        <p><label>Fin : <input type="time" name="fin" value="<?= htmlspecialchars($saisie['fin']) ?>" required></label></p>
-        <p><label>Motif : <input type="text" name="motif" maxlength="255" value="<?= htmlspecialchars($saisie['motif']) ?>" required></label></p>
-        <button type="submit">Bloquer la salle</button>
-    </form>
-</body>
-</html>
+<form method="post" action="" class="carte-formulaire">
+    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+
+    <label>Salle
+        <select name="salle" required>
+            <?php foreach ($salles as $salle): ?>
+                <option value="<?= (int) $salle['id'] ?>"
+                    <?= ((string) $salle['id'] === (string) $saisie['salle']) ? 'selected' : '' ?>>
+                    <?= e($salle['name']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+
+    <label>Date
+        <input type="date" name="date" value="<?= e($saisie['date']) ?>" required>
+    </label>
+
+    <label>Début
+        <input type="time" name="debut" value="<?= e($saisie['debut']) ?>" required>
+    </label>
+
+    <label>Fin
+        <input type="time" name="fin" value="<?= e($saisie['fin']) ?>" required>
+    </label>
+
+    <label>Motif
+        <input type="text" name="motif" maxlength="255" value="<?= e($saisie['motif']) ?>" required>
+    </label>
+
+    <button type="submit">Bloquer la salle</button>
+</form>
+
+<?php require __DIR__ . '/../layout/footer.php'; ?>

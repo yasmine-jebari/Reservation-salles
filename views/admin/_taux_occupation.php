@@ -1,30 +1,52 @@
 <h2>Taux d'occupation</h2>
 
-<form method="get" action="">
-     <input type="hidden" name="url" value="admin/statistiques">
-    <label>Du : <input type="datetime-local" name="du" value="<?= htmlspecialchars($du) ?>" required></label>
-    <label>Au : <input type="datetime-local" name="au" value="<?= htmlspecialchars($au) ?>" required></label>
+<form method="get" action="" class="filtres">
+    <input type="hidden" name="url" value="admin/statistiques">
+    <label>Du
+        <input type="datetime-local" name="du" value="<?= e($du) ?>" required>
+    </label>
+    <label>Au
+        <input type="datetime-local" name="au" value="<?= e($au) ?>" required>
+    </label>
     <button type="submit">Calculer</button>
 </form>
 
 <?php if (!$taux['reussi']): ?>
-    <p style="color: red;"><?= htmlspecialchars($taux['message']) ?></p>
+    <p role="alert"><?= e($taux['message']) ?></p>
 <?php else: ?>
-    <table border="1" cellpadding="6">
-        <tr><th>Salle</th><th>Temps réservé</th><th>Temps réservable</th><th>Taux</th></tr>
+    <div style="overflow-x:auto">
+    <table>
+        <thead>
+            <tr><th>Salle</th><th>Temps réservé</th><th>Temps réservable</th><th>Taux</th></tr>
+        </thead>
+        <tbody>
         <?php foreach ($taux['salles'] as $ligne): ?>
+            <?php
+            // Largeur de la barre : on lit le nombre dans le texte du taux (ex. "50 %")
+            $largeur = 0;
+            if (preg_match('/\d+(?:[.,]\d+)?/', (string) $ligne['taux'], $m)) {
+                $largeur = min(100, (float) str_replace(',', '.', $m[0]));
+            }
+            ?>
             <tr>
-                <td><?= htmlspecialchars($ligne['nom']) ?></td>
-                <td><?= htmlspecialchars($ligne['occupe']) ?></td>
-                <td><?= htmlspecialchars($ligne['reservable']) ?></td>
-                <td><?= htmlspecialchars($ligne['taux']) ?></td>
+                <td><?= e($ligne['nom']) ?></td>
+                <td><?= e($ligne['occupe']) ?></td>
+                <td><?= e($ligne['reservable']) ?></td>
+                <td>
+                    <?= e($ligne['taux']) ?>
+                    <?php if ($largeur > 0): ?>
+                        <div class="barre"><span style="width: <?= (float) $largeur ?>%"></span></div>
+                    <?php endif; ?>
+                </td>
             </tr>
         <?php endforeach; ?>
-        <tr>
-            <th><?= htmlspecialchars($taux['global']['nom']) ?></th>
-            <th><?= htmlspecialchars($taux['global']['occupe']) ?></th>
-            <th><?= htmlspecialchars($taux['global']['reservable']) ?></th>
-            <th><?= htmlspecialchars($taux['global']['taux']) ?></th>
-        </tr>
+            <tr class="total">
+                <th><?= e($taux['global']['nom']) ?></th>
+                <th><?= e($taux['global']['occupe']) ?></th>
+                <th><?= e($taux['global']['reservable']) ?></th>
+                <th><?= e($taux['global']['taux']) ?></th>
+            </tr>
+        </tbody>
     </table>
+    </div>
 <?php endif; ?>
