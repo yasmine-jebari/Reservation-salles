@@ -23,4 +23,6 @@ interface CatalogueStore
         public function desactiverSalle(int $salleId): void;
 
     public function reactiverSalle(int $salleId): void;
+    
+    public function classementSalles(DateTimeImmutable $debut, DateTimeImmutable $fin): array;
     }

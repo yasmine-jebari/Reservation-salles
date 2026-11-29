@@ -9,6 +9,6 @@
 
     <?php require __DIR__ . '/_taux_occupation.php'; ?>
 
-    <!-- Section de ta camarade : salles les plus demandées -->
+    <?php require __DIR__ . '/_classement.php'; ?>
 </body>
 </html>
