@@ -20,9 +20,17 @@ interface CatalogueStore
 
     public function modifierSalle(int $salleId, string $nom, int $capacite, ?string $batiment, ?int $etage): void;
 
-        public function desactiverSalle(int $salleId): void;
+    public function desactiverSalle(int $salleId): void;
 
     public function reactiverSalle(int $salleId): void;
     
     public function classementSalles(DateTimeImmutable $debut, DateTimeImmutable $fin): array;
+    
+    public function listerEquipements(): array;
+
+    public function equipementsDeSalle(int $salleId): array;
+
+    public function definirEquipements(int $salleId, array $equipementIds): void;
+
+    public function creerEquipement(string $nom): int;
     }

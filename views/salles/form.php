@@ -13,6 +13,21 @@ require __DIR__ . '/../layout/header.php';
     <label>Capacité <input type="number" name="capacity" min="1" value="<?= e($salle['capacity']) ?>" required></label>
     <label>Bâtiment <input type="text" name="building" value="<?= e($salle['building']) ?>"></label>
     <label>Étage <input type="number" name="floor" value="<?= e($salle['floor']) ?>"></label>
+
+    <fieldset>
+        <legend>Équipements</legend>
+        <?php if (empty($equipements)): ?>
+            <p>Aucun équipement. Ajoutez-en depuis la liste des salles.</p>
+        <?php endif; ?>
+        <?php foreach ($equipements as $equipement): ?>
+            <label style="font-weight: normal;">
+                <input type="checkbox" name="equipements[]" value="<?= (int) $equipement['id'] ?>"
+                    <?= in_array((int) $equipement['id'], $choisis, true) ? 'checked' : '' ?>>
+                <?= e($equipement['name']) ?>
+            </label>
+        <?php endforeach; ?>
+    </fieldset>
+
     <button type="submit">Enregistrer</button>
 </form>
 <p><a href="index.php?url=admin-salles">← Retour à la liste</a></p>

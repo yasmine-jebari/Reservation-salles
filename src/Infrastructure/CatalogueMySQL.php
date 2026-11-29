@@ -172,4 +172,53 @@ class CatalogueMySQL implements CatalogueStore
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
+        public function listerEquipements(): array
+    {
+        return Database::connect()
+            ->query("SELECT id, name FROM equipments ORDER BY name")
+            ->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function equipementsDeSalle(int $salleId): array
+    {
+        $requete = Database::connect()->prepare(
+            "SELECT equipment_id FROM equipment_room WHERE room_id = :id"
+        );
+        $requete->execute([':id' => $salleId]);
+
+        return array_map('intval', $requete->fetchAll(PDO::FETCH_COLUMN));
+    }
+
+    public function definirEquipements(int $salleId, array $equipementIds): void
+    {
+        $pdo = Database::connect();
+        $pdo->beginTransaction();
+
+        try {
+            $pdo->prepare("DELETE FROM equipment_room WHERE room_id = :id")
+                ->execute([':id' => $salleId]);
+
+            $ajout = $pdo->prepare(
+                "INSERT INTO equipment_room (room_id, equipment_id) VALUES (:salle, :equipement)"
+            );
+            foreach ($equipementIds as $equipementId) {
+                $ajout->execute([':salle' => $salleId, ':equipement' => $equipementId]);
+            }
+
+            $pdo->commit();
+        } catch (Throwable $erreur) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $erreur;
+        }
+    }
+
+    public function creerEquipement(string $nom): int
+    {
+        $pdo = Database::connect();
+        $requete = $pdo->prepare("INSERT INTO equipments (name) VALUES (:nom)");
+        $requete->execute([':nom' => $nom]);
+
+        return (int) $pdo->lastInsertId();
+    }}

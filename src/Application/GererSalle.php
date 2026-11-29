@@ -14,7 +14,7 @@ class GererSalle
         $this->planning = $planning;
     }
 
-    public function creer(string $nom, string $capacite, string $batiment, string $etage): array
+    public function creer(string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
     {
         try {
             $donnees = $this->valider($nom, $capacite, $batiment, $etage);
@@ -28,11 +28,12 @@ class GererSalle
             $donnees['batiment'],
             $donnees['etage']
         );
+        $this->catalogue->definirEquipements($id, $this->equipementsValides($equipements));
 
         return ['reussi' => true, 'message' => 'Salle créée.', 'id' => $id];
     }
 
-    public function modifier(int $salleId, string $nom, string $capacite, string $batiment, string $etage): array
+    public function modifier(int $salleId, string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
     {
         if ($this->catalogue->trouverSalleAdmin($salleId) === null) {
             return ['reussi' => false, 'message' => 'Salle introuvable.'];
@@ -51,8 +52,28 @@ class GererSalle
             $donnees['batiment'],
             $donnees['etage']
         );
+        $this->catalogue->definirEquipements($salleId, $this->equipementsValides($equipements));
 
         return ['reussi' => true, 'message' => 'Salle modifiée.'];
+    }
+
+    public function ajouterEquipement(string $nom): array
+    {
+        $nom = trim($nom);
+
+        if ($nom === '' || mb_strlen($nom) > 100) {
+            return ['reussi' => false, 'message' => "Nom de l'équipement obligatoire (100 caractères maximum)."];
+        }
+
+        foreach ($this->catalogue->listerEquipements() as $existant) {
+            if (mb_strtolower($existant['name']) === mb_strtolower($nom)) {
+                return ['reussi' => false, 'message' => 'Cet équipement existe déjà.'];
+            }
+        }
+
+        $this->catalogue->creerEquipement($nom);
+
+        return ['reussi' => true, 'message' => 'Équipement « ' . $nom . ' » ajouté.'];
     }
 
     public function desactiver(int $salleId, DateTimeImmutable $maintenant): array
@@ -107,6 +128,17 @@ class GererSalle
         $this->catalogue->reactiverSalle($salleId);
 
         return ['reussi' => true, 'message' => 'Salle « ' . $salle['name'] . ' » réactivée.'];
+    }
+
+    // On ne garde que des équipements qui existent vraiment (le formulaire peut être falsifié)
+    private function equipementsValides(array $ids): array
+    {
+        $existants = array_map(
+            fn($equipement) => (int) $equipement['id'],
+            $this->catalogue->listerEquipements()
+        );
+
+        return array_values(array_intersect(array_unique(array_map('intval', $ids)), $existants));
     }
 
     private function valider(string $nom, string $capacite, string $batiment, string $etage): array

@@ -8,6 +8,23 @@
 <?php endif; ?>
 
 <p><a href="index.php?url=admin-salle-nouvelle">+ Ajouter une salle</a></p>
+
+<section style="background:white; padding:15px 20px; border-radius:10px; margin:20px 0;">
+    <h3>Équipements disponibles</h3>
+    <p>
+        <?php if (empty($equipements)): ?>
+            Aucun équipement.
+        <?php else: ?>
+            <?= e(implode(', ', array_column($equipements, 'name'))) ?>
+        <?php endif; ?>
+    </p>
+    <form method="post" action="index.php?url=admin-equipement-ajouter">
+        <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+        <label>Nouvel équipement <input type="text" name="name" maxlength="100" required></label>
+        <button type="submit">Ajouter l'équipement</button>
+    </form>
+</section>
+
 <div style="overflow-x:auto">
 <table border="1" cellpadding="6">
     <thead>
