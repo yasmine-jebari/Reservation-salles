@@ -27,4 +27,6 @@ return [
     'admin-salles'         => ['SalleController', 'gerer'],
     'admin-salle-nouvelle' => ['SalleController', 'nouvelle'],
     'admin-salle-modifier' => ['SalleController', 'modifier'],
-];
+    'admin-salle-desactiver' => ['SalleController', 'desactiver'],
+    'admin-salle-reactiver'  => ['SalleController', 'reactiver'],
+    ];

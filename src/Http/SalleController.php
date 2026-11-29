@@ -44,6 +44,11 @@ class SalleController
     {
         requireAdmin();
         $salles = $this->catalogue->listerToutesLesSalles();
+
+        // Message affiché une seule fois après une désactivation / réactivation
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         require __DIR__ . '/../../views/salles/gestion.php';
     }
 
@@ -58,7 +63,7 @@ class SalleController
             csrfCheck();
             $salle = $this->saisie();
 
-            $reponse = (new GererSalle($this->catalogue))->creer(
+            $reponse = $this->gererSalle()->creer(
                 $salle['name'], $salle['capacity'], $salle['building'], $salle['floor']
             );
 
@@ -89,7 +94,7 @@ class SalleController
             csrfCheck();
             $saisie = $this->saisie();
 
-            $reponse = (new GererSalle($this->catalogue))->modifier(
+            $reponse = $this->gererSalle()->modifier(
                 $id, $saisie['name'], $saisie['capacity'], $saisie['building'], $saisie['floor']
             );
 
@@ -101,6 +106,37 @@ class SalleController
         }
 
         require __DIR__ . '/../../views/salles/form.php';
+    }
+
+    public function desactiver(): void
+    {
+        requireAdmin();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
+            $reponse = $this->gererSalle()->desactiver((int) ($_POST['id'] ?? 0), new DateTimeImmutable());
+            $_SESSION['flash'] = ['ok' => $reponse['reussi'], 'message' => $reponse['message']];
+        }
+
+        redirect('admin-salles');
+    }
+
+    public function reactiver(): void
+    {
+        requireAdmin();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            csrfCheck();
+            $reponse = $this->gererSalle()->reactiver((int) ($_POST['id'] ?? 0));
+            $_SESSION['flash'] = ['ok' => $reponse['reussi'], 'message' => $reponse['message']];
+        }
+
+        redirect('admin-salles');
+    }
+
+    private function gererSalle(): GererSalle
+    {
+        return new GererSalle($this->catalogue, planningStore());
     }
 
     private function saisie(): array

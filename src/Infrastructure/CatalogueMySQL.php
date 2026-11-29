@@ -135,4 +135,19 @@ class CatalogueMySQL implements CatalogueStore
             ':id'       => $salleId,
         ]);
     }
+        public function desactiverSalle(int $salleId): void
+    {
+        $requete = Database::connect()->prepare(
+            "UPDATE rooms SET is_active = 0 WHERE id = :id"
+        );
+        $requete->execute([':id' => $salleId]);
+    }
+
+    public function reactiverSalle(int $salleId): void
+    {
+        $requete = Database::connect()->prepare(
+            "UPDATE rooms SET is_active = 1 WHERE id = :id"
+        );
+        $requete->execute([':id' => $salleId]);
+    }
     }
