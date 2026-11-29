@@ -4,7 +4,7 @@ require __DIR__ . '/../layout/header.php';
 ?>
 <h1>Toutes les réservations (<?= count($reservations) ?>)</h1>
 
-<form method="get" action="index.php">
+<form method="get" action="index.php" class="filtres">
     <input type="hidden" name="url" value="admin/reservations">
     <label>Du <input type="date" name="du" value="<?= e($filtres['du']) ?>"></label>
     <label>Au <input type="date" name="au" value="<?= e($filtres['au']) ?>"></label>
@@ -47,7 +47,10 @@ require __DIR__ . '/../layout/header.php';
             <td><?= e(date('d/m/Y H:i', strtotime($r['starts_at']))) ?></td>
             <td><?= e(date('d/m/Y H:i', strtotime($r['ends_at']))) ?></td>
             <td><?= e($r['duree']) ?></td>
-            <td><?= e($r['etat']) ?></td>
+            <?php
+$classes = ['Annulée' => 'annulee', 'Passée' => 'passee', 'À venir' => 'a-venir', 'En cours' => 'en-cours'];
+?>
+<td><span class="badge etat-<?= $classes[$r['etat']] ?? 'passee' ?>"><?= e($r['etat']) ?></span></td>
         </tr>
     <?php endforeach; ?>
     </tbody>

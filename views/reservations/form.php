@@ -1,53 +1,54 @@
-<h1>Vérifier la disponibilité d'une salle</h1>
+<?php
+$title = 'Réserver une salle';
+require __DIR__ . '/../layout/header.php';
+?>
+<h1>Réserver une salle</h1>
+<p>Choisissez une salle et un créneau, vérifiez qu'il est libre, puis réservez.</p>
 
-<form method="post" action="index.php?url=disponibilite">
+<form method="post" action="index.php?url=disponibilite" class="carte-formulaire">
     <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
-<p>
-    <label for="salle">Choisir une salle</label>
 
-    <select name="salle" id="salle" required>
-        <option value="">-- Sélectionner une salle --</option>
+    <label for="salle">Choisir une salle
+        <select name="salle" id="salle" required>
+            <option value="">-- Sélectionner une salle --</option>
 
-        <?php foreach ($salles as $salle): ?>
-            <option
-                value="<?= (int) $salle['id'] ?>"
-                <?= ($saisie['salle'] == $salle['id']) ? 'selected' : '' ?>
-            >
-                <?= htmlspecialchars($salle['name']) ?>
-                - <?= (int) $salle['capacity'] ?> personnes
-                - <?= htmlspecialchars($salle['building'] ?? '') ?>
-            </option>
-        <?php endforeach; ?>
+            <?php foreach ($salles as $salle): ?>
+                <option
+                    value="<?= (int) $salle['id'] ?>"
+                    <?= ($saisie['salle'] == $salle['id']) ? 'selected' : '' ?>
+                >
+                    <?= e($salle['name']) ?>
+                    - <?= (int) $salle['capacity'] ?> personnes
+                    - <?= e($salle['building'] ?? '') ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </label>
 
-    </select>
-</p>
+    <label>Date
+        <input type="date" name="date" required value="<?= e($saisie['date']) ?>">
+    </label>
 
-    <p>
-        <label>Date
-            <input type="date" name="date" required
-                   value="<?= htmlspecialchars($saisie['date']) ?>">
-        </label>
-    </p>
-    <p>
-        <label>Heure de début
-            <input type="time" name="debut" required
-                   value="<?= htmlspecialchars($saisie['debut']) ?>">
-        </label>
-    </p>
-    <p>
-        <label>Heure de fin
-            <input type="time" name="fin" required
-                   value="<?= htmlspecialchars($saisie['fin']) ?>">
-        </label>
-    </p>
-    <button type="submit">Vérifier</button>
-    <button type="submit" formaction="index.php?url=reservations">
-    Réserver
-</button>
+    <label>Heure de début
+        <input type="time" name="debut" required value="<?= e($saisie['debut']) ?>">
+    </label>
+
+    <label>Heure de fin
+        <input type="time" name="fin" required value="<?= e($saisie['fin']) ?>">
+    </label>
+
+    <div class="actions">
+        <button type="submit">Vérifier</button>
+        <button type="submit" class="bouton-secondaire" formaction="index.php?url=reservations">Réserver</button>
+    </div>
 </form>
 
 <?php if ($resultat !== null): ?>
-    <p style="color: <?= $resultat['libre'] ? 'green' : 'red' ?>; font-weight: bold;">
-        <?= htmlspecialchars($resultat['message']) ?>
-    </p>
+    <?php if ($resultat['libre']): ?>
+        <p class="succes"><?= e($resultat['message']) ?></p>
+    <?php else: ?>
+        <p role="alert"><?= e($resultat['message']) ?></p>
+    <?php endif; ?>
 <?php endif; ?>
+
+<?php require __DIR__ . '/../layout/footer.php'; ?>

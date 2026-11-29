@@ -13,6 +13,9 @@ return [
     'admin/statistiques'  => ['StatistiquesController', 'index'],
     'admin/reservations'  => ['AdminReservationController', 'liste'],
 
+    // Page d'accueil après connexion
+    'accueil'             => ['AccueilController', 'index'],
+
     // Catalogue des salles (Personne A)
     'salles'               => ['SalleController', 'catalogue'],
 
@@ -29,4 +32,4 @@ return [
     'admin-salle-modifier' => ['SalleController', 'modifier'],
     'admin-salle-desactiver' => ['SalleController', 'desactiver'],
     'admin-salle-reactiver'  => ['SalleController', 'reactiver'],
-    ];
+];
