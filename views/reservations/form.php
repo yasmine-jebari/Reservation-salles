@@ -50,5 +50,5 @@ require __DIR__ . '/../layout/header.php';
         <p role="alert"><?= e($resultat['message']) ?></p>
     <?php endif; ?>
 <?php endif; ?>
-
+<script src="<?= e(rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\')) ?>/js/reservation.js"></script>
 <?php require __DIR__ . '/../layout/footer.php'; ?>
