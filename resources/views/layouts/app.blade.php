@@ -31,7 +31,10 @@
         {{ $lien('disponibilite', 'Réserver une salle') }}
         {{-- Les autres liens seront ajoutés au fur et à mesure des pages migrées --}}
 {{ $lien('mes-reservations', 'Mes réservations') }}
-        {{ $lien('maintenance', 'Maintenance') }}
+                @if (auth()->user()->role === 'admin')
+            {{ $lien('admin/calendrier', 'Calendrier') }}
+            {{ $lien('admin/maintenance', 'Maintenance') }}
+        @endif
         {{ $lien('utilisateurs', 'Utilisateurs') }}
         {{ $lien('abuse', 'Abus') }}
         {{ $lien('profil', 'Profil') }}
