@@ -1,0 +1,467 @@
+/* ==========================================================
+   Thème « blanc & mauve pastel » — Réservation des espaces
+   Fichier : public/css/style.css
+   Toutes les couleurs sont dans :root, pour les changer en un endroit.
+   ========================================================== */
+
+:root {
+    --blanc: #ffffff;
+    --voile: #faf8fe;          /* fond de page */
+    --lilas: #ece3fb;          /* fonds doux, survols */
+    --lilas-bord: #dccff5;     /* bordures */
+    --mauve: #b79ced;          /* accent pastel (boutons) */
+    --mauve-hover: #a68be6;
+    --mauve-fort: #6b4fbb;     /* liens, titres, texte sur fond clair */
+    --encre: #2d2442;          /* texte principal */
+    --gris: #6e6785;           /* texte secondaire */
+    --rose: #fbe0e6;
+    --rose-texte: #9b2c48;
+    --vert: #ddf5e6;
+    --vert-texte: #1f6b42;
+    --ombre: 0 8px 24px rgba(107, 79, 187, 0.08);
+    --rayon: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--voile);
+    color: var(--encre);
+    line-height: 1.55;
+}
+
+a {
+    color: var(--mauve-fort);
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+}
+a:hover { color: #4b3490; }
+
+small { color: var(--gris); }
+
+/* ---------- En-tête et menu ---------- */
+
+header {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--lilas-bord);
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--mauve-fort);
+}
+header h1::before {
+    content: "";
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: var(--mauve);
+    margin-right: 0.55rem;
+}
+
+nav {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a,
+nav button {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    color: var(--encre);
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.95rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+nav a:hover,
+nav button:hover {
+    background: var(--lilas);
+    color: var(--mauve-fort);
+}
+nav a:active,
+nav button:active { transform: scale(0.97); }
+
+nav a[aria-current="page"] {
+    background: var(--lilas);
+    color: var(--mauve-fort);
+    font-weight: 600;
+}
+
+nav form { display: inline; margin: 0; }
+
+/* ---------- Contenu ---------- */
+
+.container {
+    max-width: 1100px;
+    margin: 32px auto 64px;
+    padding: 0 20px;
+    animation: entree 0.35s ease both;   /* un seul mouvement, à l'ouverture de la page */
+}
+@keyframes entree {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+h1, h2, h3 { color: var(--encre); letter-spacing: -0.015em; line-height: 1.25; }
+main h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 1.2rem; }
+main h2 { font-size: 1.25rem; margin: 2rem 0 0.8rem; }
+
+p { max-width: 70ch; }
+
+/* ---------- Formulaires ---------- */
+
+main label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+main input[type="text"],
+main input[type="email"],
+main input[type="password"],
+main input[type="number"],
+main input[type="date"],
+main input[type="time"],
+main input[type="datetime-local"],
+main input[type="search"],
+main select,
+main textarea {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin-top: 6px;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--lilas-bord);
+    border-radius: 10px;
+    background: var(--blanc);
+    color: var(--encre);
+    font: inherit;
+    font-weight: 400;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+main input:hover,
+main select:hover,
+main textarea:hover { border-color: var(--mauve); }
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+    outline: none;
+    border-color: var(--mauve);
+    box-shadow: 0 0 0 4px rgba(183, 156, 237, 0.3);
+}
+
+main fieldset {
+    max-width: 380px;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--lilas-bord);
+    border-radius: 12px;
+}
+
+/* Formulaire de filtres : ajoute class="filtres" sur la balise <form> */
+form.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.2rem;
+    align-items: flex-end;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-radius: var(--rayon);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--ombre);
+}
+form.filtres label { margin: 0; }
+
+/* ---------- Boutons ---------- */
+
+main button,
+main input[type="submit"],
+.bouton {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--mauve);
+    color: var(--encre);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+main button:hover,
+main input[type="submit"]:hover,
+.bouton:hover {
+    background: var(--mauve-hover);
+    color: var(--encre);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(107, 79, 187, 0.25);
+}
+main button:active,
+.bouton:active { transform: translateY(0); box-shadow: none; }
+
+main button:focus-visible,
+.bouton:focus-visible,
+nav a:focus-visible,
+nav button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--mauve-fort);
+    outline-offset: 2px;
+}
+
+/* Variantes : class="bouton-secondaire" ou class="bouton-danger" sur le <button> */
+main button.bouton-secondaire { background: var(--lilas); color: var(--mauve-fort); }
+main button.bouton-secondaire:hover { background: var(--lilas-bord); color: var(--mauve-fort); }
+
+main button.bouton-danger { background: var(--rose); color: var(--rose-texte); }
+main button.bouton-danger:hover { background: #f6cbd5; color: var(--rose-texte); box-shadow: none; }
+
+/* ---------- Tableaux ---------- */
+
+main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+}
+main th,
+main td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    border: 0;
+    border-bottom: 1px solid #f1ebfb;
+}
+main thead th {
+    background: #f4eefd;
+    color: var(--mauve-fort);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+main tbody tr { transition: background 0.15s ease; }
+main tbody tr:hover { background: #faf7fe; }
+main tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Étiquettes d'état ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.etat-a-venir  { background: var(--lilas); color: var(--mauve-fort); }
+.etat-en-cours { background: var(--vert);  color: var(--vert-texte); }
+.etat-passee   { background: #eeebf3;      color: var(--gris); }
+.etat-annulee  { background: var(--rose);  color: var(--rose-texte); }
+
+/* ---------- Messages ---------- */
+
+[role="alert"],
+.succes {
+    max-width: 70ch;
+    margin: 0.6rem 0;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #e58fa3;
+    background: #fdecef;
+    color: var(--rose-texte);
+}
+.succes {
+    border-left-color: #6fcf97;
+    background: var(--vert);
+    color: var(--vert-texte);
+}
+
+/* ---------- Pied de page ---------- */
+
+footer {
+    text-align: center;
+    color: var(--gris);
+    font-size: 0.9rem;
+    padding: 2rem 1rem;
+}
+
+/* ---------- Page d'accueil (après connexion) ---------- */
+
+header h1 a { color: inherit; text-decoration: none; }
+
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-left: 4px solid var(--mauve);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    color: var(--encre);
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
+}
+.carte strong { color: var(--mauve-fort); font-size: 1.05rem; }
+.carte span { color: var(--gris); font-size: 0.92rem; }
+.carte:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(107, 79, 187, 0.16);
+    border-left-color: var(--mauve-fort);
+    color: var(--encre);
+}
+
+/* ---------- Connexion et inscription : formulaire centré ---------- */
+
+.carte-auth {
+    max-width: 420px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+}
+.carte-auth h1 { margin-top: 0; }
+main .carte-auth :is(input, select) { max-width: 100%; }
+
+/* ---------- Connexion et inscription : tout le contenu centré dans une carte ---------- */
+
+.page-auth .container {
+    max-width: 460px;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+}
+.page-auth main h1 { margin-top: 0; }
+.page-auth main :is(input, select) { max-width: 100%; }
+
+/* ---------- Formulaire dans une carte : class="carte-formulaire" sur le <form> ---------- */
+
+.carte-formulaire {
+    max-width: 520px;
+    background: var(--blanc);
+    border: 1px solid var(--lilas-bord);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    box-shadow: var(--ombre);
+}
+main .carte-formulaire :is(input, select) { max-width: 100%; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+
+/* ---------- Liens qui ressemblent à des boutons ---------- */
+
+a.bouton-secondaire { background: var(--lilas); color: var(--mauve-fort); }
+a.bouton-secondaire:hover {
+    background: var(--lilas-bord);
+    color: var(--mauve-fort);
+    box-shadow: none;
+}
+
+/* ---------- Calendrier ---------- */
+
+.barre-outils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.navigation-jours { display: inline-flex; gap: 0.5rem; }
+
+.segment {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--lilas);
+    border-radius: 999px;
+}
+.segment a {
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    color: var(--mauve-fort);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.segment a:hover { background: rgba(255, 255, 255, 0.6); }
+.segment a[aria-current="true"] {
+    background: var(--blanc);
+    box-shadow: 0 2px 8px rgba(107, 79, 187, 0.15);
+}
+
+.type-reservation { background: var(--lilas); color: var(--mauve-fort); }
+.type-maintenance { background: #fff1d6; color: #8a5a00; }
+
+.vide { color: var(--gris); }
+
+/* ---------- Statistiques : barre de taux et ligne de total ---------- */
+
+.barre {
+    min-width: 90px;
+    height: 6px;
+    margin-top: 6px;
+    background: var(--lilas);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.barre span {
+    display: block;
+    height: 100%;
+    background: var(--mauve);
+    border-radius: 999px;
+}
+main tr.total th {
+    background: #f4eefd;
+    color: var(--mauve-fort);
+    border-bottom: 0;
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 640px) {
+    header { padding: 14px 18px; position: static; }
+    .container { margin-top: 20px; }
+    form.filtres { padding: 1rem; }
+    main input, main select, main textarea { max-width: 100%; }
+}
+
+/* ---------- Accessibilité : respecte « réduire les animations » ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

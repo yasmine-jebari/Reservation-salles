@@ -1,0 +1,47 @@
+@php
+    $lien = function (string $chemin, string $texte) {
+        $actif = request()->is($chemin) ? ' aria-current="page"' : '';
+        return new \Illuminate\Support\HtmlString(
+            '<a href="' . e(url($chemin)) . '"' . $actif . '>' . e($texte) . '</a>'
+        );
+    };
+@endphp
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('titre', 'Réservation des salles')</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+
+<body @class(['page-auth' => request()->is('connexion', 'inscription')])>
+
+<header>
+    <h1>
+        @auth
+            <a href="{{ url('/') }}">Réservation des espaces</a>
+        @else
+            Réservation des espaces
+        @endauth
+    </h1>
+
+    @auth
+    <nav>
+        {{ $lien('disponibilite', 'Réserver une salle') }}
+        {{-- Les autres liens seront ajoutés au fur et à mesure des pages migrées --}}
+
+        <form method="post" action="{{ url('/deconnexion') }}">
+            @csrf
+            <button type="submit">Déconnexion</button>
+        </form>
+    </nav>
+    @endauth
+</header>
+
+<main class="container">
+    @yield('contenu')
+</main>
+
+</body>
+</html>
