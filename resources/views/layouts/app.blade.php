@@ -30,7 +30,11 @@
     <nav>
         {{ $lien('disponibilite', 'Réserver une salle') }}
         {{-- Les autres liens seront ajoutés au fur et à mesure des pages migrées --}}
-
+{{ $lien('mes-reservations', 'Mes réservations') }}
+        {{ $lien('maintenance', 'Maintenance') }}
+        {{ $lien('utilisateurs', 'Utilisateurs') }}
+        {{ $lien('abuse', 'Abus') }}
+        {{ $lien('profil', 'Profil') }}
         <form method="post" action="{{ url('/deconnexion') }}">
             @csrf
             <button type="submit">Déconnexion</button>

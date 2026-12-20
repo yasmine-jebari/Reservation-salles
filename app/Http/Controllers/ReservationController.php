@@ -7,6 +7,8 @@ use App\Application\VerifierDisponibilite;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Application\AnnulerReservation;
+use App\Application\ListerMesReservations;
 
 class ReservationController extends Controller
 {
@@ -41,9 +43,34 @@ class ReservationController extends Controller
             trim((string) $request->input('fin')),
             new DateTimeImmutable()
         );
+        
 
         return redirect('/disponibilite')->withInput()->with('resultat', [
             'libre'   => $reponse['reussi'],
+            'message' => $reponse['message'],
+        ]);
+
+    }
+        public function index(Request $request, ListerMesReservations $action)
+    {
+        $liste = $action->executer((int) $request->user()->id, new DateTimeImmutable());
+
+        return view('reservations.index', [
+            'aVenir'  => $liste['a_venir'],
+            'passees' => $liste['passees'],
+        ]);
+    }
+
+    public function annuler(Request $request, AnnulerReservation $action)
+    {
+        $reponse = $action->executer(
+            (int) $request->user()->id,
+            (int) $request->input('id'),
+            new DateTimeImmutable()
+        );
+
+        return redirect('/mes-reservations')->with('resultat', [
+            'ok'      => $reponse['reussi'],
             'message' => $reponse['message'],
         ]);
     }
