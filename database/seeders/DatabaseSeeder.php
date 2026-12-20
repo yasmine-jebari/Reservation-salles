@@ -2,24 +2,25 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $now = now();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        DB::table('users')->insert([
+            ['name' => 'Administrateur', 'email' => 'admin@test.com', 'password' => Hash::make('test'), 'role' => 'admin', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Employé', 'email' => 'employe@test.com', 'password' => Hash::make('test'), 'role' => 'employee', 'created_at' => $now, 'updated_at' => $now],
+        ]);
+
+        DB::table('rooms')->insert([
+            ['name' => 'Salle 1', 'capacity' => 10, 'building' => 'Bâtiment A', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 2', 'capacity' => 20, 'building' => 'Bâtiment A', 'floor' => 2, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 3', 'capacity' => 6, 'building' => 'Bâtiment B', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
         ]);
     }
 }
