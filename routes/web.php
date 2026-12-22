@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\ConnexionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AccueilController;
 
-Route::redirect('/', '/disponibilite');
+Route::redirect('/', '/accueil');
+Route::get('/accueil', [AccueilController::class, 'index'])->middleware('auth');
 
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [ConnexionController::class, 'formulaire'])->name('login');

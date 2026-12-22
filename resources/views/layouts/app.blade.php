@@ -26,7 +26,8 @@
         @endauth
     </h1>
 
-    @auth
+       @auth
+    @unless (request()->is('accueil'))
     <nav>
         {{ $lien('disponibilite', 'Réserver une salle') }}
         {{-- Les autres liens seront ajoutés au fur et à mesure des pages migrées --}}
@@ -46,6 +47,7 @@
             <button type="submit">Déconnexion</button>
         </form>
     </nav>
+       @endunless
     @endauth
 </header>
 
