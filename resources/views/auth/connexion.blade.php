@@ -25,5 +25,7 @@
     <div class="actions">
         <button type="submit">Se connecter</button>
     </div>
+
+    <p><a href="{{ url('/inscription') }}">Pas encore de compte ? S'inscrire</a></p>
 </form>
 @endsection
