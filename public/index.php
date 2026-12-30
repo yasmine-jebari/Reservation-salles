@@ -1,19 +1,20 @@
 <?php
-date_default_timezone_set('UTC');
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../bootstrap.php';
 
-$routes = require __DIR__ . '/../routes.php';
-$url = trim($_GET['url'] ?? '', '/');
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 
-if (!isset($routes[$url])) {
-    http_response_code(404);
-    echo 'Page introuvable';
-    exit;
+define('LARAVEL_START', microtime(true));
+
+// Determine if the application is in maintenance mode...
+if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
+    require $maintenance;
 }
 
-[$classe, $methode] = $routes[$url];
-require_once __DIR__ . '/../src/Http/' . $classe . '.php';
+// Register the Composer autoloader...
+require __DIR__.'/../vendor/autoload.php';
 
-$controleur = new $classe();
-$controleur->$methode();
+// Bootstrap Laravel and handle the request...
+/** @var Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+$app->handleRequest(Request::capture());

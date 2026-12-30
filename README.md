@@ -1,90 +1,59 @@
-# Réservation de salles
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Projet EMSI - Programmation PHP et Framework (3e année IIR, 2026/2027).
-Encadrante : Mme Saadia Nemmaoui.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-Plateforme de réservation de salles de réunion développée en PHP natif (prototype), qui sera ensuite migrée vers Laravel.
+## About Laravel
 
-## Fonctionnalités
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- Inscription, connexion, déconnexion et modification du profil (mots de passe hachés avec `password_hash`)
-- Catalogue et recherche des salles (capacité, bâtiment, équipement)
-- Réservation d'un créneau avec vérification des conflits, historique et annulation
-- Administration : utilisateurs, salles et équipements, désactivation d'une salle, maintenance, calendrier, toutes les réservations
-- Statistiques : salles les plus demandées et taux d'occupation
-- Détection des annulations abusives par automate fini (comptes signalés)
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-## Répartition
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-- **Personne A (Oumaima El Houti Tlemcani)** : comptes et sessions, rôles, catalogue et gestion des salles, équipements, classement des salles
-- **Personne B (Yasmine Jebari)** : réservations, maintenance, calendrier, taux d'occupation, détection des annulations abusives
+## Learning Laravel
 
-## Prérequis
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
 
-- XAMPP (Apache + MySQL) avec PHP 8.2
-- Git
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Installation (version PHP natif)
+## Laravel Sponsors
 
-1. Cloner le dépôt dans le dossier `htdocs` de XAMPP :
-   ```bash
-   cd C:\xampp\htdocs
-   git clone https://github.com/yasmine-jebari/Reservation-salles.git
-   ```
-2. Démarrer **Apache** et **MySQL** depuis le panneau de contrôle XAMPP.
-3. Ouvrir phpMyAdmin (`http://localhost/phpmyadmin`), onglet **SQL**, et créer la base :
-   ```sql
-   CREATE DATABASE reservation_salles CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-   ```
-4. Sélectionner la base `reservation_salles`, puis importer **dans cet ordre** (onglet *Importer*) les scripts du dossier `database/`, **une seule fois chacun** :
-   1. `01_comptes_salles.sql` (tables `users`, `rooms`, `equipments`, `equipment_room`, avec 3 salles et 3 équipements d'exemple)
-   2. `02_planning.sql` (tables `reservations`, `maintenance_blocks`)
-   3. `03_abus.sql` (table `abuse_states` et colonne `honored_applied`, détection des annulations abusives)
-5. Vérifier les paramètres de connexion dans `config/config.php`. Valeurs par défaut de XAMPP :
-   ```php
-   define('DB_HOST', 'localhost');
-   define('DB_NAME', 'reservation_salles');
-   define('DB_USER', 'root');
-   define('DB_PASS', '');
-   ```
-6. Ouvrir `http://localhost/Reservation-salles/public/index.php?url=connexion`.
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-## Compte administrateur
+### Premium Partners
 
-Aucun compte n'est créé par les scripts SQL. Créer un compte depuis la page d'inscription, puis le passer administrateur dans phpMyAdmin (onglet SQL) :
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
 
-```sql
-UPDATE users SET role = 'admin' WHERE email = 'votre_email@exemple.com';
-```
+## Contributing
 
-Se déconnecter puis se reconnecter pour que le rôle soit pris en compte. Tout nouveau compte créé par l'inscription est un employé.
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Structure du projet
+## Code of Conduct
 
-```
-public/              point d'entrée (index.php), CSS, JavaScript
-config/              configuration (connexion MySQL)
-database/            scripts SQL
-src/Domain/          règles métier
-src/Application/     cas d'utilisation et interfaces d'accès aux données
-src/Infrastructure/  accès MySQL (PDO)
-src/Http/            contrôleurs
-views/               pages
-tests/               scripts de test
-routes.php           table des routes (url => contrôleur, méthode)
-bootstrap.php        chargement des dépendances et fonctions communes
-```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Sécurité
+## Security Vulnerabilities
 
-- Mots de passe hachés (`password_hash` / `password_verify`)
-- Requêtes SQL préparées (PDO)
-- Échappement des sorties (`htmlspecialchars`)
-- Jeton CSRF sur les formulaires
-- Contrôle d'accès par rôle (employé / administrateur)
-- Réservations et désactivation de salle protégées par transaction et verrou de la salle (pas de double réservation)
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## Équipe
+## License
 
-- Oumaima El Houti Tlemcani (Personne A)
-- Yasmine Jebari (Personne B)
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -1,7 +1,11 @@
 <?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\Domain\AutomateAbus;
+
 // Test de l'automate. À lancer dans le terminal VS Code, à la racine du projet :
 //   C:\xampp\php\php.exe tests\automate.php
-require_once __DIR__ . '/../src/Domain/AutomateAbus.php';
 
 // mot => état d'arrivée attendu (les 4 premiers sont les exemples du rapport)
 $cas = [

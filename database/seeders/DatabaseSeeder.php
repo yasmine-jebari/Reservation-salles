@@ -1,0 +1,26 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $now = now();
+
+        DB::table('users')->insert([
+            ['name' => 'Administrateur', 'email' => 'admin@test.com', 'password' => Hash::make('test'), 'role' => 'admin', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Employé', 'email' => 'employe@test.com', 'password' => Hash::make('test'), 'role' => 'employee', 'created_at' => $now, 'updated_at' => $now],
+        ]);
+
+        DB::table('rooms')->insert([
+            ['name' => 'Salle 1', 'capacity' => 10, 'building' => 'Bâtiment A', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 2', 'capacity' => 20, 'building' => 'Bâtiment A', 'floor' => 2, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 3', 'capacity' => 6, 'building' => 'Bâtiment B', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
+        ]);
+    }
+}
