@@ -38,10 +38,12 @@
             {{ $lien('admin/maintenance', 'Maintenance') }}
             {{ $lien('admin/statistiques', 'Statistiques') }}
             {{ $lien('admin/abus', 'Comptes signalés') }}
+            {{ $lien('admin-salles', 'Gestion des salles') }}
         @endif
         {{ $lien('utilisateurs', 'Utilisateurs') }}
         {{ $lien('abuse', 'Abus') }}
         {{ $lien('profil', 'Profil') }}
+        {{ $lien('salles', 'Salles') }}
         <form method="post" action="{{ url('/deconnexion') }}">
             @csrf
             <button type="submit">Déconnexion</button>

@@ -1,0 +1,31 @@
+@extends('layouts.app')
+
+@section('titre', 'Modifier une salle')
+
+@section('contenu')
+<h1>Modifier la salle « {{ $salle['name'] }} »</h1>
+
+@if (session('resultat') && !session('resultat')['ok'])
+    <p role="alert">{{ session('resultat')['message'] }}</p>
+@endif
+
+<form method="POST" action="/admin-salles/{{ $salle['id'] }}/modifier" class="carte-formulaire">
+    @csrf
+    <label for="nom">Nom
+        <input type="text" id="nom" name="nom" maxlength="100" required value="{{ old('nom', $salle['name']) }}">
+    </label>
+    <label for="capacite">Capacité
+        <input type="number" id="capacite" name="capacite" min="1" max="9999" required value="{{ old('capacite', $salle['capacity']) }}">
+    </label>
+    <label for="batiment">Bâtiment
+        <input type="text" id="batiment" name="batiment" maxlength="100" value="{{ old('batiment', $salle['building']) }}">
+    </label>
+    <label for="etage">Étage
+        <input type="number" id="etage" name="etage" min="-5" max="50" value="{{ old('etage', $salle['floor']) }}">
+    </label>
+    <div class="actions">
+        <button type="submit">Enregistrer</button>
+        <a href="/admin-salles" class="bouton bouton-secondaire">Annuler</a>
+    </div>
+</form>
+@endsection
