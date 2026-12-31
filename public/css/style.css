@@ -465,3 +465,14 @@ main tr.total th {
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* ---------- Catalogue des salles ---------- */
+
+/* Les cartes de salles ne sont pas cliquables : pas d'effet de survol « lien » */
+.carte-salle:hover {
+    transform: none;
+    box-shadow: var(--ombre);
+    border-left-color: var(--mauve);
+}
+
+/* Boutons du formulaire de filtres alignés avec les champs */
+form.filtres .actions { margin-top: 0; }

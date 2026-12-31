@@ -5,6 +5,7 @@ use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\CatalogueController;
 
 Route::redirect('/', '/accueil');
 Route::get('/accueil', [AccueilController::class, 'index'])->middleware('auth');
@@ -24,6 +25,7 @@ Route::post('/deconnexion', [ConnexionController::class, 'deconnecter'])->middle
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'formulaire']);
     Route::post('/profil', [ProfilController::class, 'modifier']);
+    Route::get('/salles', [CatalogueController::class, 'index']);
 });
 
 // Routes de la partie planning (Personne B)
