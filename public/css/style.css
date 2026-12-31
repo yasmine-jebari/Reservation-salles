@@ -476,3 +476,19 @@ main tr.total th {
 
 /* Boutons du formulaire de filtres alignés avec les champs */
 form.filtres .actions { margin-top: 0; }
+/* ---------- Gestion des salles (admin) ---------- */
+
+.table-defilement { overflow-x: auto; }
+
+.actions-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.actions-ligne form { margin: 0; }
+.table-defilement .bouton,
+.table-defilement button {
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+}
