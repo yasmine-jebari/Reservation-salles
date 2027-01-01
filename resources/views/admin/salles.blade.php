@@ -3,6 +3,10 @@
 @section('titre', 'Gestion des salles')
 
 @section('contenu')
+@php
+    $coches = array_map('intval', (array) old('equipements', []));
+@endphp
+
 <h1>Gestion des salles</h1>
 
 @if (session('resultat'))
@@ -28,6 +32,19 @@
     <label for="etage">Étage
         <input type="number" id="etage" name="etage" min="-5" max="50" value="{{ old('etage') }}">
     </label>
+
+    <fieldset>
+        <legend>Équipements</legend>
+        @forelse ($equipements as $e)
+            <label class="case">
+                <input type="checkbox" name="equipements[]" value="{{ $e['id'] }}" @checked(in_array((int) $e['id'], $coches, true))>
+                {{ $e['name'] }}
+            </label>
+        @empty
+            <p class="vide">Aucun équipement disponible.</p>
+        @endforelse
+    </fieldset>
+
     <div class="actions">
         <button type="submit">Ajouter</button>
     </div>
@@ -46,6 +63,7 @@
                     <th>Capacité</th>
                     <th>Bâtiment</th>
                     <th>Étage</th>
+                    <th>Équipements</th>
                     <th>État</th>
                     <th>Actions</th>
                 </tr>
@@ -57,6 +75,13 @@
                         <td>{{ $salle['capacity'] }}</td>
                         <td>{{ $salle['building'] ?? '—' }}</td>
                         <td>{{ $salle['floor'] ?? '—' }}</td>
+                        <td>
+                            @forelse ($salle['equipements'] as $nomEquipement)
+                                <span class="badge etat-a-venir">{{ $nomEquipement }}</span>
+                            @empty
+                                —
+                            @endforelse
+                        </td>
                         <td>
                             @if ($salle['is_active'])
                                 <span class="badge etat-en-cours">Active</span>

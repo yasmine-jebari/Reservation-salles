@@ -24,10 +24,17 @@ class ReglesCatalogue
             $capacite = (int) $texte;
         }
 
+        $equipement = null;
+        $texteEquipement = trim((string) ($brut['equipement'] ?? ''));
+        if ($texteEquipement !== '' && ctype_digit($texteEquipement) && strlen($texteEquipement) <= 9) {
+            $equipement = (int) $texteEquipement;
+        }
+
         return [
-            'recherche' => $recherche,
-            'batiment'  => $batiment,
-            'capacite'  => $capacite,
+            'recherche'  => $recherche,
+            'batiment'   => $batiment,
+            'capacite'   => $capacite,
+            'equipement' => $equipement,
         ];
     }
 }

@@ -20,6 +20,15 @@ class GererSalles
         return ['reussi' => true, 'salles' => $this->store->listerToutes()];
     }
 
+    public function listerEquipements(string $role): array
+    {
+        if ($role !== 'admin') {
+            return [];
+        }
+
+        return $this->store->listerEquipements();
+    }
+
     public function trouver(string $role, int $id): ?array
     {
         if ($role !== 'admin') {
@@ -29,11 +38,12 @@ class GererSalles
         return $this->store->trouver($id);
     }
 
-    public function creer(string $role, string $nom, string $capacite, string $batiment, string $etage): array
+    public function creer(string $role, string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
     {
         try {
             ReglesSalle::verifierAdmin($role);
             $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage);
+            $donnees['equipements'] = $this->nettoyerEquipements($equipements);
 
             if ($this->store->nomExiste($donnees['nom'])) {
                 return $this->echec('Une salle porte déjà ce nom.');
@@ -47,7 +57,7 @@ class GererSalles
         }
     }
 
-    public function modifier(string $role, int $id, string $nom, string $capacite, string $batiment, string $etage): array
+    public function modifier(string $role, int $id, string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
     {
         try {
             ReglesSalle::verifierAdmin($role);
@@ -57,6 +67,7 @@ class GererSalles
             }
 
             $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage);
+            $donnees['equipements'] = $this->nettoyerEquipements($equipements);
 
             if ($this->store->nomExiste($donnees['nom'], $id)) {
                 return $this->echec('Une autre salle porte déjà ce nom.');
@@ -89,6 +100,23 @@ class GererSalles
         } catch (InvalidArgumentException $e) {
             return $this->echec($e->getMessage());
         }
+    }
+
+    /** Garde uniquement des identifiants entiers, sans doublon. */
+    private function nettoyerEquipements(array $brut): array
+    {
+        $ids = [];
+        foreach ($brut as $valeur) {
+            if (!is_scalar($valeur)) {
+                continue;
+            }
+            $texte = trim((string) $valeur);
+            if ($texte !== '' && ctype_digit($texte) && strlen($texte) <= 9) {
+                $ids[] = (int) $texte;
+            }
+        }
+
+        return array_values(array_unique($ids));
     }
 
     private function echec(string $message): array
