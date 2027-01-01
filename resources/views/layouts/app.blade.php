@@ -41,7 +41,6 @@
             {{ $lien('admin-salles', 'Gestion des salles') }}
             {{ $lien('admin-utilisateurs', 'Utilisateurs') }}
         @endif
-        {{ $lien('abuse', 'Abus') }}
         {{ $lien('profil', 'Profil') }}
         {{ $lien('salles', 'Salles') }}
         <form method="post" action="{{ url('/deconnexion') }}">
