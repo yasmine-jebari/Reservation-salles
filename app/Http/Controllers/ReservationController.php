@@ -2,20 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\AnnulerReservation;
+use App\Application\ConsulterCatalogue;
 use App\Application\CreerReservation;
+use App\Application\ListerMesReservations;
 use App\Application\VerifierDisponibilite;
+use App\Infrastructure\LaravelCatalogueStore;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Application\AnnulerReservation;
-use App\Application\ListerMesReservations;
 
 class ReservationController extends Controller
 {
     public function formulaire()
     {
-        // Provisoire : la liste des salles viendra du catalogue de ton amie.
-        $salles = DB::table('rooms')->where('is_active', 1)->orderBy('name')->get();
+        // Catalogue : seules les salles actives peuvent être réservées.
+        $catalogue = (new ConsulterCatalogue(new LaravelCatalogueStore()))->executer([]);
+        $salles = collect($catalogue['salles'])->map(fn ($salle) => (object) $salle);
 
         return view('reservations.form', ['salles' => $salles]);
     }
@@ -43,15 +45,14 @@ class ReservationController extends Controller
             trim((string) $request->input('fin')),
             new DateTimeImmutable()
         );
-        
 
         return redirect('/disponibilite')->withInput()->with('resultat', [
             'libre'   => $reponse['reussi'],
             'message' => $reponse['message'],
         ]);
-
     }
-        public function index(Request $request, ListerMesReservations $action)
+
+    public function index(Request $request, ListerMesReservations $action)
     {
         $liste = $action->executer((int) $request->user()->id, new DateTimeImmutable());
 
