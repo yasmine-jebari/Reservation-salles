@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Application\CalculerTauxOccupation;
+use App\Application\ClassementSalles;
+use App\Infrastructure\LaravelClassementStore;
 use Illuminate\Http\Request;
 
 class StatistiquesController extends Controller
@@ -15,6 +17,9 @@ class StatistiquesController extends Controller
 
         $taux = $action->executer($request->user()->role, $du, $au);
 
-        return view('admin.statistiques', compact('taux', 'du', 'au'));
+        $classement = (new ClassementSalles(new LaravelClassementStore()))
+            ->executer($request->user()->role, $du, $au);
+
+        return view('admin.statistiques', compact('taux', 'du', 'au', 'classement'));
     }
 }
