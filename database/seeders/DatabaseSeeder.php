@@ -22,5 +22,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Salle 2', 'capacity' => 20, 'building' => 'Bâtiment A', 'floor' => 2, 'created_at' => $now, 'updated_at' => $now],
             ['name' => 'Salle 3', 'capacity' => 6, 'building' => 'Bâtiment B', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
         ]);
+
+        // Équipements et liens avec les salles (doit venir après la création des salles)
+        $this->call(EquipementsSeeder::class);
     }
 }
