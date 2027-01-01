@@ -39,8 +39,8 @@
             {{ $lien('admin/statistiques', 'Statistiques') }}
             {{ $lien('admin/abus', 'Comptes signalés') }}
             {{ $lien('admin-salles', 'Gestion des salles') }}
+            {{ $lien('admin-utilisateurs', 'Utilisateurs') }}
         @endif
-        {{ $lien('utilisateurs', 'Utilisateurs') }}
         {{ $lien('abuse', 'Abus') }}
         {{ $lien('profil', 'Profil') }}
         {{ $lien('salles', 'Salles') }}
