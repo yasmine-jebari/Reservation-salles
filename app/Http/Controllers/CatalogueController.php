@@ -14,9 +14,10 @@ class CatalogueController extends Controller
             ->executer($request->query());
 
         return view('salles.index', [
-            'salles'    => $resultat['salles'],
-            'batiments' => $resultat['batiments'],
-            'filtres'   => $resultat['filtres'],
+            'salles'      => $resultat['salles'],
+            'batiments'   => $resultat['batiments'],
+            'equipements' => $resultat['equipements'],
+            'filtres'     => $resultat['filtres'],
         ]);
     }
 }

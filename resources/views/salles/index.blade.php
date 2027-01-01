@@ -25,6 +25,15 @@
         </select>
     </label>
 
+    <label for="equipement">Équipement
+        <select id="equipement" name="equipement">
+            <option value="">Tous</option>
+            @foreach ($equipements as $e)
+                <option value="{{ $e['id'] }}" @selected($filtres['equipement'] === (int) $e['id'])>{{ $e['name'] }}</option>
+            @endforeach
+        </select>
+    </label>
+
     <div class="actions">
         <button type="submit">Filtrer</button>
         <a href="/salles" class="bouton bouton-secondaire">Réinitialiser</a>
@@ -43,6 +52,13 @@
                 <span>Capacité : {{ $salle['capacity'] }} personnes</span>
                 <span>Bâtiment : {{ $salle['building'] ?? 'non précisé' }}</span>
                 <span>Étage : {{ $salle['floor'] ?? 'non précisé' }}</span>
+                @if (count($salle['equipements']) > 0)
+                    <span>
+                        @foreach ($salle['equipements'] as $nomEquipement)
+                            <span class="badge etat-a-venir">{{ $nomEquipement }}</span>
+                        @endforeach
+                    </span>
+                @endif
             </div>
         @endforeach
     </div>

@@ -15,9 +15,10 @@ class ConsulterCatalogue
         $filtres = ReglesCatalogue::normaliserFiltres($requete);
 
         return [
-            'salles'    => $this->store->rechercher($filtres),
-            'batiments' => $this->store->listerBatiments(),
-            'filtres'   => $filtres,
+            'salles'      => $this->store->rechercher($filtres),
+            'batiments'   => $this->store->listerBatiments(),
+            'equipements' => $this->store->listerEquipements(),
+            'filtres'     => $filtres,
         ];
     }
 }

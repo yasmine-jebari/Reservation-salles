@@ -3,6 +3,12 @@
 @section('titre', 'Modifier une salle')
 
 @section('contenu')
+@php
+    $coches = old('equipements') !== null
+        ? array_map('intval', (array) old('equipements'))
+        : $salle['equipement_ids'];
+@endphp
+
 <h1>Modifier la salle « {{ $salle['name'] }} »</h1>
 
 @if (session('resultat') && !session('resultat')['ok'])
@@ -23,6 +29,19 @@
     <label for="etage">Étage
         <input type="number" id="etage" name="etage" min="-5" max="50" value="{{ old('etage', $salle['floor']) }}">
     </label>
+
+    <fieldset>
+        <legend>Équipements</legend>
+        @forelse ($equipements as $e)
+            <label class="case">
+                <input type="checkbox" name="equipements[]" value="{{ $e['id'] }}" @checked(in_array((int) $e['id'], $coches, true))>
+                {{ $e['name'] }}
+            </label>
+        @empty
+            <p class="vide">Aucun équipement disponible.</p>
+        @endforelse
+    </fieldset>
+
     <div class="actions">
         <button type="submit">Enregistrer</button>
         <a href="/admin-salles" class="bouton bouton-secondaire">Annuler</a>
