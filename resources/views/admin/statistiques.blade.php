@@ -7,5 +7,5 @@
 
 @include('admin._taux_occupation')
 
-{{-- Le classement des salles (partie de ton amie) viendra ici. --}}
+@include('admin._classement_salles')
 @endsection
