@@ -40,4 +40,7 @@ interface PlanningStore
     public function marquerHonoree(int $reservationId): void;
         public function listerComptesSuspects(): array;
     public function reinitialiserEtatAbus(int $utilisateurId): void;
+    public function compterReservationsParStatut(string $debut, string $fin): array;
+
+public function compterComptesSignales(): int;
 }

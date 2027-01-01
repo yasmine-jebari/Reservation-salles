@@ -314,4 +314,50 @@ class LaravelPlanningStore implements PlanningStore
     {
         DB::update('UPDATE abuse_states SET state = 0 WHERE user_id = :u', ['u' => $utilisateurId]);
     }
+  
+    // ---------- Dashboard admin ----------
+
+    public function compterReservationsParStatut(string $debut, string $fin): array
+    {
+        $lignes = DB::table('reservations')
+            ->where('starts_at', '>=', $debut)
+            ->where('starts_at', '<', $fin)
+            ->selectRaw('status, COUNT(*) AS total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return [
+            'confirmed' => (int) ($lignes['confirmed'] ?? 0),
+            'cancelled' => (int) ($lignes['cancelled'] ?? 0),
+        ];
+    }
+
+    public function compterComptesSignales(): int
+    {
+        return (int) DB::scalar('SELECT COUNT(*) FROM abuse_states WHERE state = 3');
+    }
+
+    public function reservationsParHeure(string $debut, string $fin): array
+    {
+        return DB::table('reservations')
+            ->where('status', 'confirmed')
+            ->where('starts_at', '>=', $debut)
+            ->where('starts_at', '<', $fin)
+            ->selectRaw('HOUR(starts_at) AS h, COUNT(*) AS total')
+            ->groupByRaw('HOUR(starts_at)')
+            ->pluck('total', 'h')
+            ->all();
+    }
+
+    public function reservationsParJourSemaine(string $debut, string $fin): array
+    {
+        return DB::table('reservations')
+            ->where('status', 'confirmed')
+            ->where('starts_at', '>=', $debut)
+            ->where('starts_at', '<', $fin)
+            ->selectRaw('WEEKDAY(starts_at) AS j, COUNT(*) AS total')
+            ->groupByRaw('WEEKDAY(starts_at)')
+            ->pluck('total', 'j')
+            ->all();
+    }
 }
