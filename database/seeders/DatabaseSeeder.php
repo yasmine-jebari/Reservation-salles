@@ -13,8 +13,8 @@ class DatabaseSeeder extends Seeder
         $now = now();
 
         DB::table('users')->insert([
-            ['name' => 'Administrateur', 'email' => 'admin@test.com', 'password' => Hash::make('test'), 'role' => 'admin', 'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Employé', 'email' => 'employe@test.com', 'password' => Hash::make('test'), 'role' => 'employee', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Administrateur', 'email' => 'admin@test.com', 'email_verified_at' => $now, 'password' => Hash::make('test'), 'role' => 'admin', 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Employé', 'email' => 'employe@test.com', 'email_verified_at' => $now, 'password' => Hash::make('test'), 'role' => 'employee', 'created_at' => $now, 'updated_at' => $now],
         ]);
 
         DB::table('rooms')->insert([
