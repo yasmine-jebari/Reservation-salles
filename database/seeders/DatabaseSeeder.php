@@ -18,9 +18,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         DB::table('rooms')->insert([
-            ['name' => 'Salle 1', 'capacity' => 10, 'building' => 'Bâtiment A', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Salle 2', 'capacity' => 20, 'building' => 'Bâtiment A', 'floor' => 2, 'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Salle 3', 'capacity' => 6, 'building' => 'Bâtiment B', 'floor' => 1, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 1', 'capacity' => 10, 'building' => 'Bâtiment A', 'floor' => 1, 'price_per_hour' => 50, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 2', 'capacity' => 20, 'building' => 'Bâtiment A', 'floor' => 2, 'price_per_hour' => 100, 'created_at' => $now, 'updated_at' => $now],
+            ['name' => 'Salle 3', 'capacity' => 6, 'building' => 'Bâtiment B', 'floor' => 1, 'price_per_hour' => 30, 'created_at' => $now, 'updated_at' => $now],
         ]);
 
         // Équipements et liens avec les salles (doit venir après la création des salles)

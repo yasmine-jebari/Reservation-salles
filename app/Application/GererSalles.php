@@ -38,11 +38,11 @@ class GererSalles
         return $this->store->trouver($id);
     }
 
-    public function creer(string $role, string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
+    public function creer(string $role, string $nom, string $capacite, string $batiment, string $etage, string $prix = '', array $equipements = []): array
     {
         try {
             ReglesSalle::verifierAdmin($role);
-            $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage);
+            $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage, $prix);
             $donnees['equipements'] = $this->nettoyerEquipements($equipements);
 
             if ($this->store->nomExiste($donnees['nom'])) {
@@ -57,7 +57,7 @@ class GererSalles
         }
     }
 
-    public function modifier(string $role, int $id, string $nom, string $capacite, string $batiment, string $etage, array $equipements = []): array
+    public function modifier(string $role, int $id, string $nom, string $capacite, string $batiment, string $etage, string $prix = '', array $equipements = []): array
     {
         try {
             ReglesSalle::verifierAdmin($role);
@@ -66,7 +66,7 @@ class GererSalles
                 return $this->echec('Salle introuvable.');
             }
 
-            $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage);
+            $donnees = ReglesSalle::normaliser($nom, $capacite, $batiment, $etage, $prix);
             $donnees['equipements'] = $this->nettoyerEquipements($equipements);
 
             if ($this->store->nomExiste($donnees['nom'], $id)) {

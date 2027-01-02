@@ -52,6 +52,7 @@
                 <span>Capacité : {{ $salle['capacity'] }} personnes</span>
                 <span>Bâtiment : {{ $salle['building'] ?? 'non précisé' }}</span>
                 <span>Étage : {{ $salle['floor'] ?? 'non précisé' }}</span>
+                <span>Prix : {{ (float) $salle['price_per_hour'] > 0 ? number_format((float) $salle['price_per_hour'], 2, ',', ' ') . ' DH / heure' : 'Gratuit' }}</span>
                 @if (count($salle['equipements']) > 0)
                     <span>
                         @foreach ($salle['equipements'] as $nomEquipement)

@@ -29,6 +29,9 @@
     <label for="etage">Étage
         <input type="number" id="etage" name="etage" min="-5" max="50" value="{{ old('etage', $salle['floor']) }}">
     </label>
+    <label for="prix">Prix par heure (DH)
+        <input type="number" id="prix" name="prix" min="0" max="99999.99" step="0.01" value="{{ old('prix', $salle['price_per_hour']) }}">
+    </label>
 
     <fieldset>
         <legend>Équipements</legend>

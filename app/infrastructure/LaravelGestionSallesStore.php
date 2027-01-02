@@ -77,6 +77,7 @@ class LaravelGestionSallesStore implements GestionSallesStore
                 'capacity'   => $donnees['capacite'],
                 'building'   => $donnees['batiment'],
                 'floor'      => $donnees['etage'],
+                                'price_per_hour' => $donnees['prix'],
                 'is_active'  => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -96,6 +97,7 @@ class LaravelGestionSallesStore implements GestionSallesStore
                 'capacity'   => $donnees['capacite'],
                 'building'   => $donnees['batiment'],
                 'floor'      => $donnees['etage'],
+                                'price_per_hour' => $donnees['prix'],
                 'updated_at' => now(),
             ]);
 

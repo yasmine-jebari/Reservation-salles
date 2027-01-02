@@ -21,9 +21,9 @@ class ReglesSalle
 
     /**
      * Valide et nettoie les champs d'une salle.
-     * Retourne ['nom' => string, 'capacite' => int, 'batiment' => ?string, 'etage' => ?int].
+     * Retourne ['nom', 'capacite' (int), 'batiment' (?string), 'etage' (?int), 'prix' (float, DH par heure)].
      */
-    public static function normaliser(string $nom, string $capacite, string $batiment, string $etage): array
+    public static function normaliser(string $nom, string $capacite, string $batiment, string $etage, string $prix = ''): array
     {
         $nom = trim($nom);
         if ($nom === '') {
@@ -58,11 +58,24 @@ class ReglesSalle
             $etageValeur = (int) $etage;
         }
 
+        // Prix par heure : vide = 0 (gratuit). Virgule ou point acceptés, 2 décimales au maximum.
+        $prix = trim($prix);
+        $prixValeur = 0.0;
+        if ($prix !== '') {
+            if (!preg_match('/^\d{1,5}([.,]\d{1,2})?$/', $prix)) {
+                throw new InvalidArgumentException(
+                    'Le prix par heure doit être un nombre positif, avec 2 décimales au maximum (par exemple 50 ou 49,90).'
+                );
+            }
+            $prixValeur = (float) str_replace(',', '.', $prix);
+        }
+
         return [
             'nom'      => $nom,
             'capacite' => (int) $capacite,
             'batiment' => $batiment === '' ? null : $batiment,
             'etage'    => $etageValeur,
+            'prix'     => $prixValeur,
         ];
     }
 }

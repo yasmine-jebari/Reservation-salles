@@ -34,6 +34,7 @@ class AdminSalleController extends Controller
             (string) $request->input('capacite'),
             (string) $request->input('batiment'),
             (string) $request->input('etage'),
+            (string) $request->input('prix'),
             (array) $request->input('equipements', [])
         );
 
@@ -62,6 +63,7 @@ class AdminSalleController extends Controller
             (string) $request->input('capacite'),
             (string) $request->input('batiment'),
             (string) $request->input('etage'),
+            (string) $request->input('prix'),
             (array) $request->input('equipements', [])
         );
 

@@ -14,7 +14,7 @@
             <option value="">-- Sélectionner une salle --</option>
             @foreach ($salles as $salle)
                 <option value="{{ $salle->id }}" @selected(old('salle') == $salle->id)>
-                    {{ $salle->name }} - {{ $salle->capacity }} personnes - {{ $salle->building }}
+                     {{ $salle->name }} - {{ $salle->capacity }} personnes - {{ $salle->building }} - {{ (float) $salle->price_per_hour > 0 ? number_format((float) $salle->price_per_hour, 2, ',', ' ') . ' DH/h' : 'Gratuit' }}
                 </option>
             @endforeach
         </select>

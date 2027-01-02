@@ -32,6 +32,9 @@
     <label for="etage">Étage
         <input type="number" id="etage" name="etage" min="-5" max="50" value="{{ old('etage') }}">
     </label>
+        <label for="prix">Prix par heure (DH)
+        <input type="number" id="prix" name="prix" min="0" max="99999.99" step="0.01" value="{{ old('prix') }}">
+    </label>
 
     <fieldset>
         <legend>Équipements</legend>
@@ -63,6 +66,7 @@
                     <th>Capacité</th>
                     <th>Bâtiment</th>
                     <th>Étage</th>
+                    <th>Prix / heure</th>
                     <th>Équipements</th>
                     <th>État</th>
                     <th>Actions</th>
@@ -75,6 +79,7 @@
                         <td>{{ $salle['capacity'] }}</td>
                         <td>{{ $salle['building'] ?? '—' }}</td>
                         <td>{{ $salle['floor'] ?? '—' }}</td>
+                        <td>{{ (float) $salle['price_per_hour'] > 0 ? number_format((float) $salle['price_per_hour'], 2, ',', ' ') . ' DH' : 'Gratuit' }}</td>
                         <td>
                             @forelse ($salle['equipements'] as $nomEquipement)
                                 <span class="badge etat-a-venir">{{ $nomEquipement }}</span>
