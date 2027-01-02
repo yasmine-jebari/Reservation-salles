@@ -9,6 +9,7 @@ use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\AdminSalleController;
 use App\Http\Controllers\AdminUtilisateurController;
 use App\Http\Controllers\ReinitialisationController;
+use App\Http\Controllers\VerificationEmailController;
 
 Route::redirect('/', '/accueil');
 Route::get('/accueil', [AccueilController::class, 'index'])->middleware('auth');
@@ -26,6 +27,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/mot-de-passe-oublie', [ReinitialisationController::class, 'envoyer'])->middleware('throttle:5,1');
     Route::get('/reinitialiser-mot-de-passe/{token}', [ReinitialisationController::class, 'formulaire'])->name('password.reset');
     Route::post('/reinitialiser-mot-de-passe', [ReinitialisationController::class, 'reinitialiser']);
+
+        // Personne A : vérification de l'e-mail par code
+    Route::get('/verification-email', [VerificationEmailController::class, 'formulaire']);
+    Route::post('/verification-email', [VerificationEmailController::class, 'verifier'])->middleware('throttle:10,1');
+    Route::post('/verification-email/renvoyer', [VerificationEmailController::class, 'renvoyer'])->middleware('throttle:5,1');
 });
 
 Route::post('/deconnexion', [ConnexionController::class, 'deconnecter'])->middleware('auth');

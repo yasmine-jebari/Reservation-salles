@@ -22,6 +22,16 @@ class ConnexionController extends Controller
         );
 
         if (Auth::attempt($donnees)) {
+            if (Auth::user()->email_verified_at === null) {
+                $id = Auth::id();
+                Auth::logout();
+                $request->session()->regenerate();
+                $request->session()->put('verification_user_id', $id);
+
+                return redirect('/verification-email')
+                    ->with('succes', "Votre adresse e-mail n'est pas encore vérifiée. Entrez le code reçu par e-mail, ou demandez-en un nouveau.");
+            }
+
             $request->session()->regenerate();
             return redirect()->intended('/');
         }

@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\EnvoyerCodeVerification;
 use App\Application\Inscrire;
 use App\Infrastructure\LaravelComptesStore;
+use App\Infrastructure\LaravelVerificationStore;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class InscriptionController extends Controller
 {
@@ -29,9 +30,16 @@ class InscriptionController extends Controller
                 ->withErrors(['inscription' => $resultat['message']]);
         }
 
-        Auth::loginUsingId($resultat['utilisateur']['id']);
-        $request->session()->regenerate();
+        $id = (int) $resultat['utilisateur']['id'];
+        $envoi = (new EnvoyerCodeVerification(new LaravelVerificationStore()))->executer($id);
 
-        return redirect('/accueil');
+        $request->session()->regenerate();
+        $request->session()->put('verification_user_id', $id);
+
+        $message = $envoi['reussi']
+            ? 'Compte créé. Un code de vérification vient d\'être envoyé à votre adresse e-mail.'
+            : "Compte créé, mais l'envoi du code a échoué. Cliquez sur « Renvoyer le code ».";
+
+        return redirect('/verification-email')->with('succes', $message);
     }
 }
