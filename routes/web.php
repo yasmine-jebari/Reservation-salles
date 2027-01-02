@@ -8,6 +8,7 @@ use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\AdminSalleController;
 use App\Http\Controllers\AdminUtilisateurController;
+use App\Http\Controllers\ReinitialisationController;
 
 Route::redirect('/', '/accueil');
 Route::get('/accueil', [AccueilController::class, 'index'])->middleware('auth');
@@ -19,6 +20,12 @@ Route::middleware('guest')->group(function () {
     // Personne A : inscription
     Route::get('/inscription', [InscriptionController::class, 'formulaire']);
     Route::post('/inscription', [InscriptionController::class, 'inscrire']);
+
+        // Personne A : mot de passe oublié
+    Route::get('/mot-de-passe-oublie', [ReinitialisationController::class, 'demande'])->name('password.request');
+    Route::post('/mot-de-passe-oublie', [ReinitialisationController::class, 'envoyer'])->middleware('throttle:5,1');
+    Route::get('/reinitialiser-mot-de-passe/{token}', [ReinitialisationController::class, 'formulaire'])->name('password.reset');
+    Route::post('/reinitialiser-mot-de-passe', [ReinitialisationController::class, 'reinitialiser']);
 });
 
 Route::post('/deconnexion', [ConnexionController::class, 'deconnecter'])->middleware('auth');
